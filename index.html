@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0907">
+<title>Hotel Aurelia · Heiligabend 1946</title>
+<style>
+@font-face{font-family:'Limelight';src:url(fonts/limelight-latin-400-normal.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'IM Fell English';src:url(fonts/im-fell-english-latin-400-normal.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'IM Fell English';font-style:italic;src:url(fonts/im-fell-english-latin-400-italic.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'IM Fell English SC';src:url(fonts/im-fell-english-sc-latin-400-normal.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'Special Elite';src:url(fonts/special-elite-latin-400-normal.woff2) format('woff2');font-display:swap}
+:root{
+  --ink:#0b0907; --ink2:#15110c; --gold:#c9a54c; --gold2:#8a6d2b; --paper:#e8dcc0; --paper2:#d4c39d;
+  --blood:#7a1f1f; --teal:#2f4a48; --mist:rgba(200,210,220,.06); --txt:#e9e1cf; --dim:#a79b82;
+  --deco:'Limelight',serif; --fell:'IM Fell English',Georgia,serif; --sc:'IM Fell English SC',Georgia,serif; --type:'Special Elite','Courier New',monospace;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--ink);color:var(--txt);font-family:var(--fell);overflow:hidden}
+body{font-size:17px;line-height:1.45}
+button{font:inherit;color:inherit;cursor:pointer}
+#snow,#fx{position:fixed;inset:0;pointer-events:none}
+#snow{z-index:2}
+#fx{z-index:40}
+.grain{position:fixed;inset:-50%;z-index:41;pointer-events:none;opacity:.09;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation:grain 1s steps(4) infinite}
+@keyframes grain{0%{transform:translate(0,0)}25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-1%,-2%)}}
+.vignette{position:fixed;inset:0;z-index:39;pointer-events:none;
+  background:radial-gradient(ellipse at 50% 42%,transparent 35%,rgba(0,0,0,.55) 75%,rgba(0,0,0,.92) 100%);animation:candle 5s ease-in-out infinite}
+@keyframes candle{0%,100%{opacity:1}30%{opacity:.86}55%{opacity:.97}70%{opacity:.82}}
+body.flicker .vignette{animation:flick .9s steps(2) 1}
+@keyframes flick{0%{background:rgba(0,0,0,.95)}20%{opacity:.3}40%{background:rgba(0,0,0,.9)}60%{opacity:1}100%{opacity:1}}
+
+/* HUD */
+#hud{position:fixed;top:0;left:0;right:0;z-index:30;display:none;align-items:center;justify-content:space-between;
+  padding:calc(env(safe-area-inset-top) + 6px) 12px 6px;background:linear-gradient(#0b0907 60%,transparent);font-family:var(--type);font-size:14px}
+#hud.on{display:flex}
+#dial{width:92px;height:50px}
+#timer{color:var(--gold);letter-spacing:1px;text-align:center}
+#timer small{display:block;color:var(--dim);font-size:10px;letter-spacing:.5px}
+#timer.over{color:#d55}
+.ibtn{background:none;border:1px solid var(--gold2);border-radius:50%;width:38px;height:38px;display:grid;place-items:center;color:var(--gold)}
+
+/* Screens */
+.screen{position:fixed;inset:0;z-index:10;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:calc(env(safe-area-inset-top) + 74px) 16px 40px;
+  display:none;opacity:0;transition:opacity .9s}
+.screen.on{display:block}
+.screen.vis{opacity:1}
+.wrap{max-width:560px;margin:0 auto;position:relative}
+#blackout{position:fixed;inset:0;background:#000;z-index:50;opacity:0;pointer-events:none;transition:opacity .8s}
+#blackout.on{opacity:1;pointer-events:all}
+
+/* Deco frame */
+.deco{position:relative;border:1px solid var(--gold2);padding:22px 18px;background:rgba(14,11,8,.78);
+  box-shadow:0 0 0 4px rgba(11,9,7,.9),0 0 0 5px rgba(138,109,43,.55),0 20px 60px rgba(0,0,0,.7)}
+.deco::before,.deco::after{content:"";position:absolute;width:26px;height:26px;border:2px solid var(--gold)}
+.deco::before{top:-6px;left:-6px;border-right:none;border-bottom:none}
+.deco::after{bottom:-6px;right:-6px;border-left:none;border-top:none}
+.rays{height:44px;margin:0 auto 6px;width:180px;
+  background:repeating-conic-gradient(from -50deg at 50% 100%,var(--gold2) 0 3deg,transparent 3deg 10deg);
+  -webkit-mask:linear-gradient(#000,transparent);mask:linear-gradient(#000,transparent);clip-path:polygon(0 100%,50% 0,100% 100%)}
+h1.hotel{font-family:var(--deco);font-weight:400;color:var(--gold);text-align:center;font-size:clamp(34px,10vw,54px);margin:0;letter-spacing:3px;
+  text-shadow:0 0 18px rgba(201,165,76,.35)}
+.sub{font-family:var(--sc);text-align:center;color:var(--dim);letter-spacing:2px;font-size:14px}
+.rule{display:flex;align-items:center;gap:10px;color:var(--gold2);margin:14px 0}
+.rule::before,.rule::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold2),transparent)}
+.btn{display:block;width:100%;margin-top:16px;padding:14px 16px;background:linear-gradient(#2a2015,#17110b);border:1px solid var(--gold);color:var(--gold);
+  font-family:var(--deco);font-size:19px;letter-spacing:2px;text-transform:uppercase}
+.btn:active{transform:translateY(1px);filter:brightness(1.3)}
+.btn:disabled{opacity:.35}
+.btn.ghost{background:none;border-color:var(--gold2);color:var(--dim);font-family:var(--type);font-size:14px;text-transform:none;letter-spacing:0}
+input[type=text]{width:100%;font-family:var(--type);font-size:18px;padding:12px;background:#0f0c08;border:1px solid var(--gold2);color:var(--paper);margin-top:8px}
+.note{font-family:var(--type);font-size:13px;color:var(--dim)}
+
+/* Letter */
+.paper{background:linear-gradient(160deg,#efe4c8,#d9c79f 70%,#c9b384);color:#2b2216;padding:22px 20px 26px;font-family:var(--fell);font-size:18px;
+  box-shadow:0 12px 50px rgba(0,0,0,.8),inset 0 0 60px rgba(110,80,30,.35);position:relative;transform:rotate(-.6deg)}
+.paper .head{font-family:var(--sc);font-size:13px;letter-spacing:1px;color:#5b4a30;border-bottom:1px solid #8b7550;padding-bottom:6px;margin-bottom:12px;display:flex;justify-content:space-between}
+.paper p{margin:0 0 10px}
+.sig{font-family:var(--fell);font-style:italic;font-size:22px;text-align:right}
+.cursor::after{content:"▌";animation:bl .8s steps(1) infinite;opacity:.6}
+@keyframes bl{50%{opacity:0}}
+
+/* Room */
+.roomhead{text-align:center;margin-bottom:12px}
+.floorno{font-family:var(--deco);color:var(--gold);font-size:15px;letter-spacing:4px}
+.roomname{font-family:var(--deco);font-size:clamp(26px,7.5vw,36px);color:var(--paper);margin:4px 0 0;font-weight:400}
+.era{font-family:var(--type);color:var(--dim);font-size:13px}
+.story{font-size:18px;color:var(--txt)}
+.story em{font-style:normal;color:var(--gold)}
+.task{font-family:var(--type);font-size:15px;color:var(--paper);border-left:2px solid var(--gold2);padding:4px 0 4px 10px;margin:14px 0}
+.clues{list-style:none;padding:0;margin:10px 0;font-size:16.5px}
+.clues li{padding:8px 0 8px 34px;position:relative;border-bottom:1px dotted rgba(138,109,43,.45)}
+.clues li b{position:absolute;left:0;top:7px;width:24px;height:24px;border:1px solid var(--gold2);border-radius:50%;display:grid;place-items:center;font-family:var(--deco);font-weight:400;font-size:13px;color:var(--gold)}
+
+/* Lock */
+.lock{display:flex;justify-content:center;gap:12px;margin:18px 0 6px;flex-wrap:nowrap}
+.grp{display:flex;gap:3px;padding:6px;border:1px solid var(--gold2);border-radius:6px;background:linear-gradient(#20180f,#0d0a06);position:relative}
+.grp span.gl{position:absolute;top:-9px;left:50%;transform:translateX(-50%);background:var(--ink);padding:0 4px;font-family:var(--deco);font-size:11px;color:var(--gold)}
+.wheel{display:flex;flex-direction:column;align-items:center;width:34px}
+.wheel button{background:none;border:none;color:var(--gold2);font-size:16px;padding:6px 0;width:100%;line-height:1}
+.wheel .d{width:34px;height:44px;display:grid;place-items:center;font-family:var(--type);font-size:26px;color:#1d160c;border-radius:3px;
+  background:linear-gradient(#7d6431,#e9cf86 30%,#f6e3a4 50%,#e0c274 70%,#6e5527);box-shadow:inset 0 0 6px rgba(0,0,0,.6)}
+.wheel .d.roll{animation:roll .18s}
+@keyframes roll{0%{transform:scaleY(.6);filter:brightness(.6)}100%{transform:none}}
+.lock.many{gap:6px}.lock.many .grp{padding:5px 3px;gap:2px}.lock.many .wheel,.lock.many .d{width:29px}.lock.many .d{font-size:22px}
+.lock.shake{animation:shake .45s}
+@keyframes shake{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+.msg{min-height:24px;text-align:center;font-family:var(--type);font-size:14px;color:#d98b6b;margin-top:6px}
+.msg.ok{color:#9fc79a}
+
+/* Timeline */
+.slots{counter-reset:s;margin:12px 0}
+.slot{display:flex;align-items:center;min-height:46px;margin:6px 0;border:1px dashed var(--gold2);padding:6px 10px 6px 40px;position:relative;font-size:15.5px;background:rgba(0,0,0,.35)}
+.slot::before{counter-increment:s;content:counter(s);position:absolute;left:10px;font-family:var(--deco);color:var(--gold);font-size:17px}
+.slot.filled{border-style:solid;background:rgba(201,165,76,.09)}
+.slot.filled::after{content:"✕";position:absolute;right:10px;color:var(--dim);font-size:13px}
+.slot.right{border-color:#6b9a66}
+.pool{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.card{text-align:left;padding:11px 12px;background:var(--paper);color:#2a2116;border:none;font-family:var(--type);font-size:14.5px;line-height:1.3;
+  box-shadow:2px 3px 0 rgba(0,0,0,.5);position:relative}
+.card:nth-child(odd){transform:rotate(-.6deg)}.card:nth-child(even){transform:rotate(.5deg)}
+.card.used{visibility:hidden;height:0;padding:0;margin:-4px 0}
+.pooltitle{font-family:var(--sc);color:var(--dim);font-size:13px;letter-spacing:1px;margin-top:16px}
+
+/* Akte */
+#akte{position:fixed;inset:0;z-index:45;background:rgba(0,0,0,.82);display:none;align-items:flex-start;justify-content:center;overflow-y:auto;padding:calc(env(safe-area-inset-top) + 40px) 16px 30px}
+#akte.on{display:flex}
+#akte .paper{max-width:520px;width:100%;animation:drop .6s cubic-bezier(.2,.8,.3,1.2)}
+@keyframes drop{from{transform:translateY(-40px) rotate(-4deg);opacity:0}}
+.stamp{position:absolute;right:14px;top:56px;font-family:var(--deco);color:rgba(140,25,25,.85);border:3px double rgba(140,25,25,.85);padding:4px 10px;transform:rotate(-14deg);font-size:20px;letter-spacing:2px;
+  animation:stamp .35s .4s both cubic-bezier(.3,1.6,.5,1)}
+@keyframes stamp{from{transform:rotate(-14deg) scale(2.4);opacity:0}}
+.keytag{display:flex;align-items:center;gap:12px;margin:16px 0 4px;font-family:var(--type);font-size:14px}
+.keytag .tag{width:64px;height:84px;border-radius:30px 30px 8px 8px;background:linear-gradient(#b48d3c,#e7c978,#9c7a30);color:#2a1d08;display:grid;place-items:center;
+  font-family:var(--deco);font-size:36px;box-shadow:0 4px 10px rgba(0,0,0,.5);position:relative;animation:swing 2.6s ease-in-out infinite;transform-origin:50% 0}
+.keytag .tag::before{content:"";position:absolute;top:8px;width:12px;height:12px;border-radius:50%;background:#2b2216}
+@keyframes swing{50%{transform:rotate(6deg)}0%,100%{transform:rotate(-6deg)}}
+.keys{display:flex;gap:6px;justify-content:center;margin:10px 0 0;flex-wrap:wrap}
+.keys span{width:28px;height:36px;border-radius:12px 12px 4px 4px;background:#2a2015;border:1px solid var(--gold2);display:grid;place-items:center;font-family:var(--deco);color:var(--gold);font-size:16px}
+.keys span.empty{color:transparent;opacity:.4}
+
+/* Room scenes */
+.scene{position:fixed;inset:0;z-index:1;pointer-events:none;transition:opacity 1.2s;opacity:0}
+.scene.on{opacity:1}
+.sc-foyer{background:radial-gradient(ellipse at 50% 0%,rgba(201,165,76,.22),transparent 60%),repeating-linear-gradient(90deg,rgba(201,165,76,.05) 0 2px,transparent 2px 60px),linear-gradient(#17110a,#0b0907)}
+.sc-krise{background:radial-gradient(ellipse at 30% 20%,rgba(120,40,30,.25),transparent 60%),linear-gradient(#140d0a,#0b0907)}
+.sc-krise::after{content:"1 MILLION MARK · 50 MILLIARDEN MARK · 1 BILLION MARK · ";position:absolute;inset:0;font-family:var(--deco);font-size:30px;line-height:1.6;color:rgba(160,140,90,.06);word-spacing:8px;overflow:hidden;
+  white-space:normal;transform:rotate(-12deg) scale(1.4)}
+.sc-ball{background:radial-gradient(circle at 50% 8%,rgba(255,220,140,.32),transparent 40%),radial-gradient(ellipse at 50% 120%,rgba(90,20,40,.4),transparent 60%),linear-gradient(#1b1010,#0b0907)}
+.sc-salon{background:radial-gradient(ellipse at 70% 30%,rgba(110,30,25,.3),transparent 55%),repeating-linear-gradient(-8deg,rgba(255,255,255,.015) 0 40px,transparent 40px 90px),linear-gradient(#120c0a,#080706)}
+.sc-tele{background:repeating-linear-gradient(0deg,rgba(230,220,190,.025) 0 1px,transparent 1px 22px),radial-gradient(ellipse at 50% 30%,rgba(70,80,80,.3),transparent 60%),linear-gradient(#0e0f0f,#070707)}
+.sc-tresor{background:radial-gradient(circle at 50% 35%,rgba(120,130,140,.18),transparent 45%),repeating-radial-gradient(circle at 50% 35%,rgba(160,170,180,.04) 0 2px,transparent 2px 26px),linear-gradient(#0d0e10,#060607)}
+.sc-keller{background:linear-gradient(#0c0c0c,#050505)}
+.sc-exit{background:radial-gradient(ellipse at 50% 30%,rgba(255,210,140,.18),transparent 55%),linear-gradient(#120d08,#070504)}
+body.serious #snow{opacity:0}
+body.serious .vignette{animation:none}
+body.serious .story em{color:var(--paper)}
+
+/* ghost */
+#ghost{position:fixed;z-index:3;width:120px;height:300px;bottom:12%;left:-160px;pointer-events:none;opacity:0;
+  background:radial-gradient(ellipse 30% 14% at 50% 14%,rgba(220,230,240,.55),transparent 70%),radial-gradient(ellipse 45% 50% at 50% 55%,rgba(200,215,230,.35),transparent 70%);
+  filter:blur(6px)}
+#ghost.walk{animation:walk 9s linear forwards}
+@keyframes walk{0%{left:-160px;opacity:0}15%{opacity:.55}50%{opacity:.25}85%{opacity:.5}100%{left:110%;opacity:0}}
+.mist{position:fixed;left:-20%;right:-20%;bottom:-10%;height:45%;z-index:2;pointer-events:none;opacity:.5;
+  background:radial-gradient(ellipse at 30% 80%,var(--mist),transparent 60%),radial-gradient(ellipse at 70% 90%,var(--mist),transparent 60%);animation:mist 22s ease-in-out infinite alternate}
+@keyframes mist{to{transform:translateX(12%)}}
+body.serious .mist,body.dim #ghost{display:none}
+
+/* candle */
+.candle{width:16px;height:60px;margin:18px auto 0;background:linear-gradient(90deg,#d8cdb2,#f3ead6,#cbbd9c);border-radius:3px;position:relative}
+.candle::before{content:"";position:absolute;left:50%;top:-30px;width:14px;height:28px;margin-left:-7px;border-radius:50% 50% 45% 45%/60% 60% 40% 40%;
+  background:radial-gradient(ellipse at 50% 75%,#fff6d0,#ffc24a 45%,rgba(255,120,20,.6) 70%,transparent 72%);animation:fl 1.6s ease-in-out infinite;transform-origin:50% 90%;
+  box-shadow:0 0 40px 12px rgba(255,180,70,.25)}
+@keyframes fl{25%{transform:scaleY(1.1) rotate(-3deg)}50%{transform:scaleY(.92) rotate(2deg)}75%{transform:scaleY(1.05) rotate(-1deg)}}
+
+/* results */
+table.res{width:100%;border-collapse:collapse;font-family:var(--type);font-size:13.5px;margin-top:10px}
+table.res th{color:var(--gold);font-weight:400;text-align:left;border-bottom:1px solid var(--gold2);padding:6px 3px}
+table.res td{padding:7px 3px;border-bottom:1px dotted rgba(138,109,43,.4);vertical-align:top}
+table.res td.n{text-align:right;white-space:nowrap}
+.fb{font-family:var(--fell);font-size:14.5px;color:var(--dim)}
+.big{font-family:var(--deco);color:var(--gold);font-size:40px;text-align:center;margin:6px 0 0}
+.stars{text-align:center;font-size:28px;color:var(--gold);letter-spacing:6px}
+.code{font-family:var(--type);text-align:center;font-size:22px;letter-spacing:4px;color:var(--paper);border:1px dashed var(--gold2);padding:8px;margin-top:10px}
+.q{font-size:16px;border-left:2px solid var(--blood);padding-left:10px;margin:10px 0}
+.small{font-size:12px}
+</style>
+</head>
+<body>
+<div class="scene" id="scene"></div>
+<canvas id="snow"></canvas>
+<div class="mist"></div>
+<div id="ghost"></div>
+<div class="vignette"></div>
+<div class="grain"></div>
+<div id="blackout"></div>
+
+<div id="hud">
+  <svg id="dial" viewBox="0 0 92 50" aria-hidden="true">
+    <path d="M6 46 A40 40 0 0 1 86 46" fill="none" stroke="#8a6d2b" stroke-width="1.5"/>
+    <g id="dialLabels" font-family="Limelight" font-size="8" fill="#c9a54c" text-anchor="middle"></g>
+    <line id="needle" x1="46" y1="46" x2="46" y2="12" stroke="#e7c978" stroke-width="2" style="transform-origin:46px 46px;transition:transform 2.2s cubic-bezier(.5,0,.3,1)"/>
+    <circle cx="46" cy="46" r="3.5" fill="#c9a54c"/>
+  </svg>
+  <div id="timer">00:00<small>Ziel 30:00</small></div>
+  <button class="ibtn" id="snd" aria-label="Ton an/aus">♪</button>
+</div>
+
+<!-- START -->
+<section class="screen" id="s-start"><div class="wrap">
+  <div class="deco">
+    <div class="rays"></div>
+    <h1 class="hotel">AURELIA</h1>
+    <div class="sub">GRAND HOTEL · BERLIN W</div>
+    <div class="rule">✦</div>
+    <p class="story" style="text-align:center">Heiligabend. Das Hotel steht seit Jahren leer.<br>Und doch brennt im Foyer eine Kerze.</p>
+    <label class="note" for="name">Dein Name (für die Auswertung)</label>
+    <input type="text" id="name" maxlength="40" autocomplete="off" placeholder="Vorname Nachname">
+    <button class="btn" id="go">Eintreten</button>
+    <p class="note" style="margin-top:14px">🎧 Mit Ton spielen: Lautstärke hoch, iPhone-Stummschalter aus. Du hast 30 Minuten. Edmunds Notizen helfen dir, kosten aber je 1 Minute.</p>
+  </div>
+</div></section>
+
+<!-- RESUME -->
+<section class="screen" id="s-resume"><div class="wrap"><div class="deco">
+  <h1 class="hotel" style="font-size:36px">AURELIA</h1>
+  <p class="story" style="text-align:center">Das Hotel hat dich nicht vergessen, <span id="rname"></span>.</p>
+  <button class="btn" id="resume">Weiter erkunden</button>
+</div></div></section>
+
+<!-- INTRO -->
+<section class="screen" id="s-intro"><div class="wrap">
+  <div class="paper" id="letter">
+    <div class="head"><span>KING'S COLLEGE · CAMBRIDGE</span><span>24. Dez. 1946</span></div>
+    <div id="lettertext"></div>
+  </div>
+  <button class="btn" id="enter" style="opacity:0;transition:opacity 1s">Das Foyer betreten</button>
+</div></section>
+
+<!-- ROOM -->
+<section class="screen" id="s-room"><div class="wrap" id="room"></div></section>
+
+<!-- RESULTS -->
+<section class="screen" id="s-res"><div class="wrap" id="res"></div></section>
+
+<!-- TEACHER -->
+<section class="screen" id="s-teacher"><div class="wrap" id="teacher"></div></section>
+
+<div id="akte"><div class="paper" id="aktepaper"></div></div>
+<canvas id="fx"></canvas>
+
+<script>
+"use strict";
+/* ---------- utilities ---------- */
+const $=s=>document.querySelector(s);
+const H=(s,seed=7)=>{let a=0xdeadbeef^seed,b=0x41c6ce57^seed;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677);}a=Math.imul(a^(a>>>16),2246822507)^Math.imul(b^(b>>>13),3266489909);b=Math.imul(b^(b>>>16),2246822507)^Math.imul(a^(a>>>13),3266489909);return (4294967296*(2097151&b)+(a>>>0)).toString(36);};
+const fmt=s=>{s=Math.max(0,Math.round(s));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const KEY='aurelia-1946-v1';
+const PENALTY=60;
+
+/* ---------- content ---------- */
+const FLOORS=[
+ {id:'foyer',floor:'EG',label:'Erdgeschoss',room:'Die Rezeption',era:'1919 · Gründung der Republik',mood:'ghost',scene:'sc-foyer',
+  story:'Hinter dem Empfangstresen hängt ein <em>Schlüsselkasten aus Messing</em>, mit einem Zahlenschloss gesichert. Daneben liegt eine vergilbte Ausgabe der <em>Reichsverfassung vom 11. August 1919</em>. Jemand hat mit Bleistift an den Rand geschrieben: „Wer die Verfassung kennt, kennt den Code.“',
+  task:'Der Kasten öffnet sich mit drei Zahlen aus der Verfassung, hintereinander eingegeben:',
+  type:'lock',groups:[2,1,1],hash:'22g4vmpfves',
+  clues:['der Artikel, mit dem der Reichspräsident Notverordnungen erlassen konnte','die Amtszeit des Reichspräsidenten in Jahren','die Wahlperiode des Reichstags in Jahren'],
+  hint:'Der Notverordnungs-Artikel hat zwei Ziffern und beginnt mit einer 4. Der Präsident blieb deutlich länger im Amt als ein Reichstag.',
+  akte:'<b>Art. 48 · 7 Jahre · 4 Jahre.</b> Die Weimarer Verfassung brachte Volkssouveränität, Frauenwahlrecht und Grundrechte. Aber der direkt gewählte Reichspräsident (7 Jahre) konnte mit Art. 48 am Reichstag (4 Jahre) vorbei regieren und ihn auflösen. Eine „Verfassung ohne Entscheidung“? Ab 1930 regierten die Präsidialkabinette fast nur noch mit Art. 48.',
+  review:'Verfassungsorgane und Machtverteilung der Weimarer Verfassung (Art. 48, Präsident, Reichstag)',key:'2'},
+ {id:'krise',floor:'1',label:'1. Etage',room:'Zimmer 1923',era:'1919 – 1923 · Krisenjahre',mood:'ghost',scene:'sc-krise',
+  story:'Der Teppich ist übersät mit Geldscheinen: <em>1 Million Mark, 50 Milliarden Mark</em>. Ein Kilo Brot kostete im Dezember 1923 399 Milliarden Mark. Das Fenster klappert. Auf dem Nachttisch liegen sechs Zeitungsausschnitte, vom Wind durcheinandergeweht.',
+  task:'Bring die Meldungen in die richtige Reihenfolge. Tippe sie vom frühesten zum spätesten Ereignis an.',
+  type:'timeline',hash:['22ngjnjdz4e','m7d2g92hbe','2ba61cpvdek','1m8464p5576','kvv3qkhpt8','106cnn9378q'],
+  items:[['ul','Frankreich und Belgien besetzen das Ruhrgebiet'],['zo','Rechtsextreme ermorden Matthias Erzberger, Unterzeichner des Waffenstillstands'],['fe','Hitler-Putsch in München scheitert an der Feldherrnhalle'],['qx','Freikorps ermorden Rosa Luxemburg und Karl Liebknecht'],['bh','Außenminister Walther Rathenau auf offener Straße erschossen'],['ma','Kapp-Putsch in Berlin – ein Generalstreik bringt ihn zum Scheitern']],
+  hint:'Die politischen Morde begannen schon im ersten Monat der Republik. Ruhrbesetzung und Hitler-Putsch gehören beide ins Jahr 1923, und der Putsch kam zuletzt.',
+  akte:'<b>Jan. 1919 Luxemburg/Liebknecht · März 1920 Kapp-Putsch · Aug. 1921 Erzberger · Juni 1922 Rathenau · Jan. 1923 Ruhrbesetzung · Nov. 1923 Hitler-Putsch.</b> Terror von rechts, Putsche, Aufstände, Besatzung und Hyperinflation: Die Republik überstand 1923 dank Generalstreik, loyaler Beamter und der Rentenmark. Sie blieb aber eine „Republik ohne Republikaner“.',
+  review:'Chronologie der Krisenjahre 1919–1923 (Morde, Putsche, Ruhrbesetzung, Inflation)',key:'4'},
+ {id:'ball',floor:'2',label:'2. Etage',room:'Der Ballsaal',era:'1924 – 1929 · „Goldene Zwanziger“',mood:'ghost',scene:'sc-ball',
+  story:'Ein <em>Kronleuchter</em> schwingt, obwohl kein Luftzug geht. Irgendwo verklingt ein Foxtrott. Auf der Bühne steht ein Grammophon mit Schloss. Am Trichter klebt ein Zettel: <em>„Die Musik spielt nur für Kenner der goldenen Jahre.“</em>',
+  task:'Das Grammophon-Schloss braucht drei Zahlen, hintereinander eingegeben:',
+  type:'lock',groups:[1,2,1],hash:'25fun2i2jzt',
+  clues:['die letzte Ziffer des Jahres der Verträge von Locarno','Hindenburgs Alter bei seiner Wahl zum Reichspräsidenten','die Zahl der Kabinette (Regierungen) zwischen 1924 und 1930'],
+  hint:'Locarno und Hindenburgs Wahl fallen ins selbe Jahr. Hindenburg war fast 80. Bei den Kabinetten kommt ungefähr eines pro Jahr.',
+  akte:'<b>1925 · 78 Jahre · 6 Kabinette.</b> Dawes-Plan, Locarno und der Beitritt zum Völkerbund (1926) brachten Stresemann außenpolitische Erfolge. Doch mit Hindenburg stand ein Kaiser-General an der Staatsspitze, sechs Kabinette in sechs Jahren zeigten die Schwäche, und der Aufschwung lief auf Pump. Es war eine <i>relative</i> Stabilisierung.',
+  review:'Weimar 1924–1929: Locarno, Hindenburgs Wahl, Regierungswechsel',key:'1'},
+ {id:'salon',floor:'3',label:'3. Etage',room:'Das Wahlkampfbüro',era:'1928 – 1932 · Aufstieg der NSDAP',mood:'dim',scene:'sc-salon',
+  story:'Zerrissene Wahlplakate an den Wänden: <em>„Der Schlag muss sitzen!“</em> In der Ecke steht eine verplombte <em>Wahlurne</em> mit fünfstelligem Schloss. Auf dem Deckel steht eingeritzt: „Wie wurde aus einer Splitterpartei die stärkste Fraktion?“',
+  task:'Gib die beiden Reichstagswahl-Ergebnisse der NSDAP in Prozent ein, jeweils <b>ohne Komma</b>:',
+  type:'lock',groups:[2,3],hash:'7tsev0cyva',
+  clues:['das Ergebnis der NSDAP bei der Reichstagswahl 1928','das Ergebnis der NSDAP bei der Reichstagswahl im Juli 1932'],
+  hint:'1928 blieb die NSDAP unter 3 %. Im Juli 1932 wählte mehr als ein Drittel der Wähler die Partei.',
+  akte:'<b>2,6 % → 37,4 %.</b> Weltwirtschaftskrise, Massenarbeitslosigkeit und die Krise der Demokratie trieben der NSDAP Wähler zu. Ihre Propaganda versprach eine „Volksgemeinschaft“. Das Weltbild dahinter bestand aus Rassismus, Antisemitismus, „Lebensraum“-Denken und dem Führerprinzip. Inklusion und Exklusion waren zwei Seiten derselben Ideologie.',
+  review:'Aufstieg der NSDAP: Wahlergebnisse und Ursachen, Kernelemente der Ideologie',key:'2'},
+ {id:'tele',floor:'4',label:'4. Etage',room:'Das Telegrafenzimmer',era:'1933 – 1934 · Errichtung der Diktatur',mood:'dim',scene:'sc-tele',
+  story:'Ein <em>Fernschreiber</em> beginnt von selbst zu rattern. Papier quillt heraus, sechs Schlagzeilen hintereinander, aber in falscher Reihenfolge. Achtzehn Monate, die eine Republik beendeten.',
+  task:'Ordne die Schlagzeilen chronologisch. Tippe sie vom frühesten zum spätesten Ereignis an.',
+  type:'timeline',hash:['1wf43lzdi9i','19l9tf5ugb9','25h0qivvfkp','1lmavhg2v8b','2ey55aqisyj','jk0k7kd9a5'],
+  items:[['ve','Reichstag beschließt das Ermächtigungsgesetz – nur die SPD stimmt dagegen'],['pu','Hindenburg gestorben – Hitler ist nun „Führer und Reichskanzler“'],['an','Reichstag in Flammen – Notverordnung setzt Grundrechte außer Kraft'],['ky','Gesetz gegen die Neubildung von Parteien – NSDAP einzige Partei'],['ri','Hindenburg ernennt Hitler zum Reichskanzler'],['do','SA besetzt Gewerkschaftshäuser – Gewerkschaften zerschlagen']],
+  hint:'Bis auf die letzte Meldung geschah alles 1933. Ohne ausgeschaltete Grundrechte kein Ermächtigungsgesetz: Zuerst brannte der Reichstag.',
+  akte:'<b>30.1.1933 Ernennung · 27./28.2. Reichstagsbrand · 23.3. Ermächtigungsgesetz · 2.5. Gewerkschaften · 14.7. Einparteienstaat · 2.8.1934 „Führer und Reichskanzler“.</b> Die NSDAP verband den Schein der Legalität mit Terror. Reichstagsbrandverordnung und Ermächtigungsgesetz wurden die Rechtsgrundlagen der Diktatur. Ernst Fraenkel nannte die Verordnung die „Verfassungsurkunde des Dritten Reiches“.',
+  review:'Etappen der Diktaturerrichtung 1933/34 und Doppelstrategie aus Legalität und Terror',key:'1'},
+ {id:'tresor',floor:'5',label:'5. Etage',room:'Das Büro des Direktors',era:'1933 – 1939 · Wirtschaft und Außenpolitik',mood:'dim',scene:'sc-tresor',
+  story:'Ein schwerer <em>Tresor</em>. Auf dem Schreibtisch liegt eine britische Karikatur von 1936: Hitler steigt <em>„Stepping Stones to Glory“</em> hinauf, Stein für Stein, während die Demokratien sich ducken. Auf jedem Stein stand einst eine Jahreszahl. Lesbar ist nur noch die <em>letzte Ziffer</em>.',
+  task:'Der Tresor öffnet sich mit der jeweils <b>letzten Ziffer</b> der Jahreszahl, in dieser Reihenfolge:',
+  type:'lock',groups:[1,1,1,1],hash:'tuyer21a02',
+  clues:['Deutschland tritt aus dem Völkerbund aus','Einführung der allgemeinen Wehrpflicht','Einmarsch in das entmilitarisierte Rheinland','„Anschluss“ Österreichs und Münchener Abkommen'],
+  hint:'Der erste Stein trägt das Jahr der Machtübertragung, der letzte das Jahr des Münchener Abkommens. Rheinland und Olympische Spiele fallen ins selbe Jahr.',
+  akte:'<b>1933 · 1935 · 1936 · 1938.</b> Nach außen hielt Hitler Friedensreden, in Wirklichkeit brach er Verträge und rüstete auf: eine Doppelstrategie. „Kanonen statt Butter“ hieß Schulden, Verzicht und Raub, vor allem an jüdischen Familien. Großbritannien und Frankreich antworteten bis 1939 mit Appeasement.',
+  review:'NS-Außenpolitik 1933–1938 (Doppelstrategie, Versailles-Bruch, Appeasement) und Aufrüstung',key:'9'},
+ {id:'keller',floor:'K',label:'Keller',room:'Der Luftschutzkeller',era:'1939 – 1945 · Expansions- und Vernichtungskrieg',mood:'serious',scene:'sc-keller',
+  story:'Im Keller ist es still. Kein Knarren, kein Wind. An der Wand hängt eine Karte Europas, daneben liegen Kärtchen mit Ereignissen des Krieges. Hier geht es nicht um Gespenster, sondern um <em>mehr als 60 Millionen Tote</em>.',
+  task:'Ordne die Ereignisse des Zweiten Weltkriegs chronologisch.',
+  type:'timeline',hash:['2b8cajbr5gy','14rbsswuyn4','hnmcbjcb84','1p92g9wcq92','1qdyogp8e36','h2iz1fy48i','189uij1jp3w'],
+  items:[['ga','Kapitulation der 6. Armee in Stalingrad'],['sa','Deutscher Überfall auf Polen'],['tu','Landung der Alliierten in der Normandie (D-Day)'],['ni','Deutschland erklärt den USA den Krieg'],['mo','Bedingungslose Kapitulation der Wehrmacht'],['lo','Waffenstillstand von Compiègne nach dem Westfeldzug'],['ze','Überfall auf die Sowjetunion („Unternehmen Barbarossa“)']],
+  hint:'Der Überfall auf die Sowjetunion (Sommer 1941) kam ein halbes Jahr vor der Kriegserklärung an die USA. Stalingrad liegt zwischen der Kriegserklärung an die USA und dem D-Day.',
+  akte:'<b>1.9.1939 Polen · Juni 1940 Compiègne · 22.6.1941 UdSSR · 11.12.1941 USA · Febr. 1943 Stalingrad · 6.6.1944 D-Day · 8.5.1945 Kapitulation.</b> Im Osten führte das NS-Regime einen Expansions- und Vernichtungskrieg. Kommissarbefehl und Kriegsgerichtsbarkeitserlass brachen das Völkerrecht, Juden und weitere Gruppen wurden planmäßig ermordet, und der „Generalplan Ost“ sah Vertreibung und Versklavung vor. Der Krieg forderte mehr als 60 Millionen Tote.',
+  review:'Phasen des Zweiten Weltkriegs und Merkmale des Vernichtungskrieges',key:'4'}
+];
+const FINAL={id:'exit',floor:'',label:'Ausgang',room:'Die Drehtür',era:'Heiligabend 1946',mood:'ghost',scene:'sc-exit',
+  story:'Oben im Foyer flackert die Kerze. Die Drehtür nach draußen ist mit einem <em>achtstelligen Schloss</em> versperrt. Draußen fällt Schnee auf die Trümmer.',
+  task:'Sieben Ziffern hängen an deinem Schlüsselbund. Die achte kennst du aus Edmunds Brief: die letzte Ziffer des Jahres, in dem er schrieb. Zusammen ergeben sie das Datum dieser Nacht.',
+  type:'lock',groups:[2,2,4],hash:'1sl2cjj96cn',clues:[],
+  hint:'Lies die acht Ziffern als Datum: TT MM JJJJ.',
+  review:'Abschluss',key:''};
+const ALL=[...FLOORS,FINAL];
+
+const LETTER=[
+ 'Wer immer dies findet,',
+ 'ich bin über Weihnachten aus Cambridge nach Berlin gekommen, um im Hotel Aurelia nach Akten zu suchen. Dieses Haus hat alles gesehen: die Gründung der Republik 1919, ihre Krisen, ihren Glanz, ihren Untergang, die Diktatur und den Krieg.',
+ 'Seit Tagen höre ich Schritte in leeren Fluren. Die Türen öffnen sich nur dem, der die Geschichte des Hauses kennt. An jeder Tür habe ich eine Notiz hinterlassen, und an jedem Schloss hängt ein Schlüssel mit einer Ziffer. Sammle sie: Sie öffnen den Ausgang.',
+ 'Beeil dich. Um Mitternacht ist Heiligabend vorbei.'
+];
+
+/* ---------- state ---------- */
+let S=null;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const load=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){return null}};
+const clear=()=>{try{localStorage.removeItem(KEY)}catch(e){}};
+const now=()=>Date.now()/1000;
+const totals=()=>{const r=S.rec;const hints=r.reduce((a,x)=>a+x.h,0),errs=r.reduce((a,x)=>a+x.e,0);
+  const end=S.end||now();return {raw:end-S.start,hints,errs,total:end-S.start+hints*PENALTY}};
+
+/* ---------- audio ---------- */
+const A={ctx:null,on:true,master:null,rev:null,amb:[],timers:[]};
+function audioInit(){
+  if(A.ctx){A.ctx.resume();return}
+  const C=window.AudioContext||window.webkitAudioContext; if(!C)return;
+  const c=A.ctx=new C();
+  A.master=c.createGain();A.master.gain.value=.9;
+  const comp=c.createDynamicsCompressor();A.master.connect(comp);comp.connect(c.destination);
+  // reverb: long hall impulse
+  const len=c.sampleRate*4.2,ir=c.createBuffer(2,len,c.sampleRate);
+  for(let ch=0;ch<2;ch++){const d=ir.getChannelData(ch);for(let i=0;i<len;i++){d[i]=(Math.random()*2-1)*Math.pow(1-i/len,3.2)*(i<c.sampleRate*.02?i/(c.sampleRate*.02):1)}}
+  A.rev=c.createConvolver();A.rev.buffer=ir;const rg=c.createGain();rg.gain.value=.55;A.rev.connect(rg);rg.connect(A.master);
+  // noise buffer
+  const nb=c.createBuffer(1,c.sampleRate*3,c.sampleRate),nd=nb.getChannelData(0);let last=0;
+  for(let i=0;i<nd.length;i++){const w=Math.random()*2-1;last=(last+.02*w)/1.02;nd[i]=last*3.5}
+  A.brown=nb;
+  const wb=c.createBuffer(1,c.sampleRate*2,c.sampleRate),wd=wb.getChannelData(0);for(let i=0;i<wd.length;i++)wd[i]=Math.random()*2-1;A.white=wb;
+}
+const out=(node,wet=.4,dry=1)=>{const g1=A.ctx.createGain();g1.gain.value=dry;node.connect(g1);g1.connect(A.master);
+  if(wet){const g2=A.ctx.createGain();g2.gain.value=wet;node.connect(g2);g2.connect(A.rev)}};
+function noise(buf,dur,t){const s=A.ctx.createBufferSource();s.buffer=buf||A.white;s.loop=true;s.start(t);s.stop(t+dur);return s}
+function env(g,t,a,peak,d){g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(peak,t+a);g.gain.exponentialRampToValueAtTime(0.0001,t+a+d)}
+const SFX={
+ creak(vol=.5,dur=1.7){if(!A.ctx||!A.on)return;const c=A.ctx,t=c.currentTime+.02;
+  const o=c.createOscillator();o.type='sawtooth';const f0=70+Math.random()*40;
+  const curve=new Float32Array(64);let v=f0;for(let i=0;i<64;i++){v+= (Math.random()-.45)*14;v=Math.max(45,Math.min(190,v));curve[i]=v}
+  o.frequency.setValueCurveAtTime(curve,t,dur);
+  const bp=c.createBiquadFilter();bp.type='bandpass';bp.Q.value=6;bp.frequency.setValueAtTime(500,t);bp.frequency.linearRampToValueAtTime(1300,t+dur*.6);bp.frequency.linearRampToValueAtTime(700,t+dur);
+  const stick=c.createGain();stick.gain.value=.5;const lfo=c.createOscillator();lfo.type='square';lfo.frequency.setValueAtTime(18,t);lfo.frequency.linearRampToValueAtTime(34,t+dur);
+  const lg=c.createGain();lg.gain.value=.5;lfo.connect(lg);lg.connect(stick.gain);
+  const g=c.createGain();g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.15);g.gain.setValueAtTime(vol,t+dur-.3);g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+  o.connect(bp);bp.connect(stick);stick.connect(g);out(g,.7,.8);o.start(t);lfo.start(t);o.stop(t+dur);lfo.stop(t+dur)},
+ step(t,vol=.6){const c=A.ctx;const s=noise(A.brown,.25,t);const lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=380;
+  const g=c.createGain();env(g,t,.005,vol,.18);s.connect(lp);lp.connect(g);out(g,.9,.5);
+  const o=c.createOscillator();o.frequency.setValueAtTime(90,t);o.frequency.exponentialRampToValueAtTime(40,t+.12);const og=c.createGain();env(og,t,.004,vol*.6,.12);o.connect(og);out(og,.8,.6);o.start(t);o.stop(t+.2)},
+ steps(n=6){if(!A.ctx||!A.on)return;const t=A.ctx.currentTime+.05;for(let i=0;i<n;i++)SFX.step(t+i*.55+Math.random()*.06,.35+.1*Math.random())},
+ click(){if(!A.ctx||!A.on)return;const c=A.ctx,t=c.currentTime;const s=noise(A.white,.04,t);const hp=c.createBiquadFilter();hp.type='bandpass';hp.frequency.value=3200;hp.Q.value=3;
+  const g=c.createGain();env(g,t,.001,.35,.03);s.connect(hp);hp.connect(g);out(g,.15)},
+ type(){if(!A.ctx||!A.on)return;const c=A.ctx,t=c.currentTime;const s=noise(A.white,.05,t);const bp=c.createBiquadFilter();bp.type='bandpass';bp.frequency.value=1800+Math.random()*900;bp.Q.value=2;
+  const g=c.createGain();env(g,t,.001,.18,.04);s.connect(bp);bp.connect(g);out(g,.05)},
+ wrong(){if(!A.ctx||!A.on)return;const c=A.ctx,t=c.currentTime;[110,117].forEach(f=>{const o=c.createOscillator();o.type='square';o.frequency.value=f;const lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=600;
+  const g=c.createGain();env(g,t,.01,.12,.5);o.connect(lp);lp.connect(g);out(g,.5);o.start(t);o.stop(t+.6)});
+  for(let i=0;i<5;i++){const tt=t+.05+i*.05;const s=noise(A.white,.03,tt);const bp=c.createBiquadFilter();bp.type='bandpass';bp.frequency.value=2400;const g=c.createGain();env(g,tt,.001,.2,.02);s.connect(bp);bp.connect(g);out(g,.2)}},
+ box(notes,tempo=.42,detune=18,vol=.22){if(!A.ctx||!A.on)return 0;const c=A.ctx;let t=c.currentTime+.1;
+  for(const [n,d] of notes){if(n){const f=440*Math.pow(2,(n-69)/12);[1,2.01].forEach((m,k)=>{const o=c.createOscillator();o.type=k?'sine':'triangle';o.frequency.value=f*m;o.detune.value=(Math.random()-.5)*2*detune;
+    const g=c.createGain();env(g,t,.004,vol*(k?.35:1),1.6);o.connect(g);out(g,.8,.7);o.start(t);o.stop(t+1.8)})}t+=d*tempo}
+  return t-c.currentTime},
+ success(){SFX.box([[72,.5],[76,.5],[79,.5],[84,1.5]],.18,10,.2)},
+ stamp(){if(!A.ctx||!A.on)return;const c=A.ctx,t=c.currentTime+.4;SFX.step(t,.9);const s=noise(A.white,.08,t);const bp=c.createBiquadFilter();bp.type='lowpass';bp.frequency.value=1200;const g=c.createGain();env(g,t,.002,.4,.07);s.connect(bp);bp.connect(g);out(g,.3)},
+ ding(){if(!A.ctx||!A.on)return;const c=A.ctx,t=c.currentTime;[1318.5,2637,1975].forEach((f,i)=>{const o=c.createOscillator();o.frequency.value=f;const g=c.createGain();env(g,t,.003,[.25,.08,.06][i],2.4);o.connect(g);out(g,.6);o.start(t);o.stop(t+2.6)})},
+ lift(){if(!A.ctx||!A.on)return;const c=A.ctx,t=c.currentTime;const s=noise(A.brown,2.4,t);const lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=220;const g=c.createGain();
+  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.5,t+.4);g.gain.setValueAtTime(.5,t+1.8);g.gain.exponentialRampToValueAtTime(.0001,t+2.4);s.connect(lp);lp.connect(g);out(g,.3);
+  const o=c.createOscillator();o.type='sawtooth';o.frequency.value=48;const og=c.createGain();og.gain.setValueAtTime(.0001,t);og.gain.exponentialRampToValueAtTime(.05,t+.4);og.gain.exponentialRampToValueAtTime(.0001,t+2.3);
+  const ol=c.createBiquadFilter();ol.type='lowpass';ol.frequency.value=200;o.connect(ol);ol.connect(og);out(og,.2);o.start(t);o.stop(t+2.4)},
+ whisper(){if(!A.ctx||!A.on)return;const c=A.ctx,t=c.currentTime;const s=noise(A.white,2.2,t);const bp=c.createBiquadFilter();bp.type='bandpass';bp.Q.value=9;
+  bp.frequency.setValueAtTime(900,t);for(let i=1;i<10;i++)bp.frequency.linearRampToValueAtTime(700+Math.random()*1800,t+i*.22);
+  const g=c.createGain();g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.12,t+.6);g.gain.exponentialRampToValueAtTime(.0001,t+2.1);
+  const p=c.createStereoPanner?c.createStereoPanner():null;if(p){p.pan.setValueAtTime(-1,t);p.pan.linearRampToValueAtTime(1,t+2.1);s.connect(bp);bp.connect(g);g.connect(p);out(p,1,.4)}else{s.connect(bp);bp.connect(g);out(g,1,.4)}}
+};
+// "Stille Nacht" (1818), music box, slightly out of tune
+const SILENT=[[67,1.5],[69,.5],[67,1],[64,3],[67,1.5],[69,.5],[67,1],[64,3],[74,2],[74,1],[71,3],[72,2],[72,1],[67,3]];
+
+function ambient(mood){
+  ambientStop();if(!A.ctx||!A.on)return;const c=A.ctx,t=c.currentTime;
+  const add=n=>A.amb.push(n);
+  // low drone always (very quiet in serious)
+  const dg=c.createGain();dg.gain.setValueAtTime(.0001,t);dg.gain.exponentialRampToValueAtTime(mood==='serious'?.035:.06,t+3);dg.connect(A.master);add(dg);
+  [55,55.6,82.4].forEach(f=>{const o=c.createOscillator();o.frequency.value=f;o.connect(dg);o.start();add(o)});
+  if(mood==='serious')return;
+  // wind
+  const w=c.createBufferSource();w.buffer=A.brown;w.loop=true;const bp=c.createBiquadFilter();bp.type='bandpass';bp.frequency.value=420;bp.Q.value=.8;
+  const wg=c.createGain();wg.gain.setValueAtTime(.0001,t);wg.gain.exponentialRampToValueAtTime(mood==='ghost'?.22:.14,t+4);
+  const l=c.createOscillator();l.frequency.value=.07;const lg=c.createGain();lg.gain.value=260;l.connect(lg);lg.connect(bp.frequency);
+  const l2=c.createOscillator();l2.frequency.value=.11;const l2g=c.createGain();l2g.gain.value=.08;l2.connect(l2g);l2g.connect(wg.gain);
+  w.connect(bp);bp.connect(wg);out(wg,.5,.8);w.start();l.start();l2.start();[w,l,l2,wg].forEach(add);
+  // crackle (gramophone) + clock
+  let beat=0;
+  A.timers.push(setInterval(()=>{if(!A.on)return;const tt=c.currentTime;
+    if(mood==='ghost'||beat%2===0){const s=noise(A.white,.02,tt);const hp=c.createBiquadFilter();hp.type='highpass';hp.frequency.value=2500;const g=c.createGain();env(g,tt,.001,beat%2?.05:.08,.015);s.connect(hp);hp.connect(g);out(g,.7,.4)}
+    beat++;
+    for(let i=0;i<3;i++)if(Math.random()<.5){const t2=tt+Math.random();const s=noise(A.white,.01,t2);const bp2=c.createBiquadFilter();bp2.type='bandpass';bp2.frequency.value=3000+Math.random()*3000;const g=c.createGain();env(g,t2,.0005,.05*Math.random(),.006);s.connect(bp2);bp2.connect(g);out(g,0,1)}
+  },1000));
+  // random events
+  A.timers.push(setInterval(()=>{if(!A.on)return;const r=Math.random();
+    if(r<.35)SFX.creak(.18+Math.random()*.15,1.2+Math.random());
+    else if(r<.55&&mood==='ghost')SFX.whisper();
+    else if(r<.75)SFX.steps(3+Math.floor(Math.random()*3));
+    if(mood==='ghost'&&Math.random()<.5)ghost();
+  },16000+Math.random()*6000));
+}
+function ambientStop(){A.timers.forEach(clearInterval);A.timers=[];const t=A.ctx?A.ctx.currentTime:0;
+  A.amb.forEach(n=>{try{if(n.gain){n.gain.cancelScheduledValues(t);n.gain.setTargetAtTime(0.0001,t,.4)}else n.stop(t+1.5)}catch(e){}});A.amb=[]}
+
+/* ---------- visuals ---------- */
+const snow=$('#snow'),sx=snow.getContext('2d');let flakes=[];
+function resize(){snow.width=innerWidth*devicePixelRatio;snow.height=innerHeight*devicePixelRatio;sx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0)}
+addEventListener('resize',resize);resize();
+for(let i=0;i<70;i++)flakes.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:.6+Math.random()*2.2,s:.25+Math.random()*.8,w:Math.random()*6});
+(function loop(){sx.clearRect(0,0,innerWidth,innerHeight);
+  for(const f of flakes){f.y+=f.s;f.w+=.01;f.x+=Math.sin(f.w)*.4;if(f.y>innerHeight+5){f.y=-5;f.x=Math.random()*innerWidth}
+    sx.globalAlpha=.25+f.r/4;sx.fillStyle='#e8eef5';sx.beginPath();sx.arc(f.x,f.y,f.r,0,6.3);sx.fill()}
+  requestAnimationFrame(loop)})();
+function ghost(){if(document.body.classList.contains('serious')||document.body.classList.contains('dim'))return;const g=$('#ghost');g.classList.remove('walk');void g.offsetWidth;g.style.bottom=(8+Math.random()*25)+'%';g.classList.add('walk')}
+function flicker(){if(document.body.classList.contains('serious'))return;document.body.classList.remove('flicker');void document.body.offsetWidth;document.body.classList.add('flicker')}
+setInterval(()=>{if(Math.random()<.3)flicker()},11000);
+// confetti of gold dust on success
+const fx=$('#fx'),fc=fx.getContext('2d');
+function dust(){fx.width=innerWidth;fx.height=innerHeight;let ps=[];for(let i=0;i<90;i++)ps.push({x:innerWidth/2,y:innerHeight*.45,vx:(Math.random()-.5)*7,vy:-Math.random()*7-1,l:1});
+  (function f(){fc.clearRect(0,0,fx.width,fx.height);ps.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.15;p.l-=.012;fc.globalAlpha=Math.max(0,p.l);fc.fillStyle='#e7c978';fc.fillRect(p.x,p.y,2.5,2.5)});
+    if(ps.some(p=>p.l>0))requestAnimationFrame(f);else fc.clearRect(0,0,fx.width,fx.height)})()}
+
+/* dial */
+const DIAL=['K','EG','1','2','3','4','5'];
+(function(){const g=$('#dialLabels');DIAL.forEach((l,i)=>{const a=Math.PI*(1-i/(DIAL.length-1));const x=46+33*Math.cos(a),y=46-33*Math.sin(a)+3;
+  const t=document.createElementNS('http://www.w3.org/2000/svg','text');t.setAttribute('x',x.toFixed(1));t.setAttribute('y',y.toFixed(1));t.textContent=l;g.appendChild(t)})})();
+function setDial(fl){const i=Math.max(0,DIAL.indexOf(fl===''?'EG':fl));$('#needle').style.transform=`rotate(${-90+180*i/(DIAL.length-1)}deg)`}
+
+/* ---------- screens ---------- */
+async function show(id){document.querySelectorAll('.screen').forEach(s=>{s.classList.remove('vis');s.classList.remove('on')});
+  const el=$('#'+id);el.classList.add('on');el.scrollTop=0;await sleep(30);el.classList.add('vis')}
+async function blackout(ms=900){$('#blackout').classList.add('on');await sleep(ms)}
+function unblack(){$('#blackout').classList.remove('on')}
+function setMood(m,scene){document.body.classList.toggle('serious',m==='serious');document.body.classList.toggle('dim',m==='dim');
+  const sc=$('#scene');sc.className='scene '+scene;requestAnimationFrame(()=>sc.classList.add('on'))}
+
+/* timer */
+setInterval(()=>{if(!S||!S.start||S.end)return;const t=totals();const el=$('#timer');el.firstChild.nodeValue=fmt(t.total);el.classList.toggle('over',t.total>1800)},1000);
+
+/* ---------- flow ---------- */
+async function typeLetter(){const box=$('#lettertext');box.innerHTML='';
+  for(let p=0;p<LETTER.length;p++){const el=document.createElement('p');box.appendChild(el);el.classList.add('cursor');
+    const txt=LETTER[p];for(let i=0;i<txt.length;i++){el.textContent=txt.slice(0,i+1);if(i%2===0)SFX.type();await sleep(txt[i]===','||txt[i]==='.'?110:22)}
+    el.classList.remove('cursor');await sleep(250)}
+  const s=document.createElement('p');s.className='sig';s.textContent='Fröhliche Weihnachten, E. A.';box.appendChild(s);
+  const n=document.createElement('p');n.style.cssText='font-size:14px;margin-top:8px;color:#5b4a30';n.textContent='Dr. Edmund Ashcroft, Historiker, King\u2019s College';box.appendChild(n);
+  $('#enter').style.opacity=1}
+
+async function enterFloor(i,first){
+  S.idx=i;const F=ALL[i];if(!S.rec[i])S.rec[i]={s:now(),e:0,h:0,d:0,done:false};else if(!S.rec[i].s)S.rec[i].s=now();save();
+  await blackout(first?600:300);
+  if(!first){SFX.lift();setDial(F.floor);await sleep(2300);SFX.ding();await sleep(500)}else setDial(F.floor);
+  setMood(F.mood,F.scene);ambient(F.mood);
+  renderRoom(F,i);await show('s-room');unblack();
+  if(F.mood!=='serious'){await sleep(300);SFX.creak(.45);await sleep(600);SFX.steps(4)}
+}
+
+function keyring(){return `<div class="keys">${ALL.slice(0,7).map((F,i)=>`<span class="${S.rec[i]&&S.rec[i].done?'':'empty'}">${S.rec[i]&&S.rec[i].done?F.key:'·'}</span>`).join('')}</div>`}
+
+function renderRoom(F,i){
+  const R=S.rec[i];
+  let h=`<div class="roomhead"><div class="floorno">${F.label.toUpperCase()}</div><h2 class="roomname">${F.room}</h2><div class="era">${F.era}</div></div>
+  <div class="deco"><p class="story">${F.story}</p><div class="task">${F.task}</div>`;
+  if(F.type==='lock'){
+    if(F.clues.length)h+=`<ul class="clues">${F.clues.map((c,k)=>`<li><b>${k+1}</b>${c}</li>`).join('')}</ul>`;
+    if(F.id==='exit')h+=keyring();
+    let w=0;const n=F.groups.reduce((a,b)=>a+b,0);h+=`<div class="lock${n>5?' many':''}" id="lock">`+F.groups.map((g,gi)=>`<div class="grp">${F.clues.length?`<span class="gl">${gi+1}</span>`:''}`+Array.from({length:g},()=>{const k=w++;return `<div class="wheel"><button data-w="${k}" data-d="1" aria-label="hoch">▲</button><div class="d" id="d${k}">0</div><button data-w="${k}" data-d="-1" aria-label="runter">▼</button></div>`}).join('')+`</div>`).join('')+`</div>`;
+    h+=`<div class="msg" id="msg"></div><button class="btn" id="try">${F.id==='exit'?'Tür öffnen':'Schloss öffnen'}</button>`;
+  } else {
+    h+=`<div class="pooltitle">${F.mood==='serious'?'KÄRTCHEN':'ZEITUNGSAUSSCHNITTE'}</div><div class="pool" id="pool">`+
+    F.items.map(([id,t])=>`<button class="card" data-id="${id}">${t}</button>`).join('')+`</div>
+    <div class="pooltitle">DEINE REIHENFOLGE · FRÜHESTES OBEN</div><div class="slots" id="slots">${F.items.map(()=>`<div class="slot"></div>`).join('')}</div><div class="msg" id="msg"></div>
+    <button class="btn" id="try" disabled>Reihenfolge prüfen</button>`;
+  }
+  h+=`<button class="btn ghost" id="hint">${R.h?'📜 Edmunds Notiz':'📜 Edmunds Notiz lesen (+1 Min.)'}</button><div id="hinttxt" class="note" style="margin-top:10px;${R.h?'':'display:none'}"><i>„${F.hint}“</i></div></div>`;
+  if(F.id!=='exit')h+=`<div style="margin-top:22px;text-align:center" class="note">Schlüsselbund</div>${keyring()}`;
+  $('#room').innerHTML=h;
+  $('#hint').onclick=()=>{if(!R.h){R.h=1;save();SFX.whisper()}$('#hinttxt').style.display='block';$('#hint').textContent='📜 Edmunds Notiz'};
+  if(F.type==='lock')bindLock(F,i);else bindTimeline(F,i);
+}
+
+function bindLock(F,i){const n=F.groups.reduce((a,b)=>a+b,0);const v=Array(n).fill(0);
+  $('#lock').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=+b.dataset.w;v[k]=(v[k]+(+b.dataset.d)+10)%10;const d=$('#d'+k);d.textContent=v[k];d.classList.remove('roll');void d.offsetWidth;d.classList.add('roll');SFX.click()};
+  $('#try').onclick=()=>{const code=v.join('');if(H('L'+code)===F.hash)solved(F,i);else{S.rec[i].e++;save();SFX.wrong();const l=$('#lock');l.classList.remove('shake');void l.offsetWidth;l.classList.add('shake');
+    $('#msg').textContent=['Das Schloss klemmt.','Nichts rührt sich.','Irgendwo lacht jemand leise.','Falsch. Lies die Hinweise noch einmal.'][Math.min(3,S.rec[i].e-1)];
+    if(F.mood==='ghost'&&Math.random()<.5)flicker()}};
+}
+function bindTimeline(F,i){const order=[];const slots=[...document.querySelectorAll('.slot')];
+  const draw=()=>{slots.forEach((s,k)=>{const id=order[k];s.classList.toggle('filled',!!id);s.classList.remove('right');s.textContent=id?F.items.find(x=>x[0]===id)[1]:'';s.dataset.id=id||''});
+    document.querySelectorAll('.card').forEach(c=>c.classList.toggle('used',order.includes(c.dataset.id)));$('#try').disabled=order.length!==F.items.length};
+  $('#pool').onclick=e=>{const c=e.target.closest('.card');if(!c||order.includes(c.dataset.id))return;order.push(c.dataset.id);SFX.type();draw()};
+  $('#slots').onclick=e=>{const s=e.target.closest('.slot');if(!s||!s.dataset.id)return;order.splice(order.indexOf(s.dataset.id),1);SFX.click();$('#msg').textContent='';draw()};
+  $('#try').onclick=()=>{let right=0;order.forEach((id,k)=>{if(H('P'+k+':'+id)===F.hash[k]){right++}});
+    if(right===F.items.length)return solved(F,i);
+    S.rec[i].e++;save();SFX.wrong();$('#msg').textContent=`${right} von ${F.items.length} stehen an der richtigen Stelle. Tippe Karten an, um sie zurückzulegen.`;
+    if(F.mood==='ghost')flicker()};
+}
+
+async function solved(F,i){const R=S.rec[i];R.done=true;R.d=now()-R.s;save();
+  $('#msg').className='msg ok';$('#msg').textContent=F.id==='exit'?'Die Drehtür bewegt sich …':'Klick.';
+  if(F.mood==='serious'){SFX.click()}else{SFX.success();dust()}
+  await sleep(900);
+  if(F.id==='exit')return ending();
+  SFX.stamp();
+  const serious=F.mood==='serious';
+  $('#aktepaper').innerHTML=`<div class="head"><span>AKTE · ${F.label.toUpperCase()}</span><span>${F.era.split('·')[0].trim()}</span></div>
+   ${serious?'':'<div class="stamp">GEPRÜFT</div>'}
+   <p style="margin-top:${serious?0:46}px">${F.akte}</p>
+   <div class="keytag"><div class="tag">${F.key}</div><div>Am Schloss hing ein Schlüssel.<br>Merke dir die Ziffer: <b>${F.key}</b><br><span style="color:#5b4a30">Zeit: ${fmt(R.d)} · Fehlversuche: ${R.e}${R.h?' · Notiz gelesen':''}</span></div></div>
+   <button class="btn" id="next" style="color:#2b2216;border-color:#6b5228;background:linear-gradient(#e9d9b0,#cdb88a)">${i===6?'Zurück nach oben':'Zum Aufzug'}</button>`;
+  $('#akte').classList.add('on');$('#akte').scrollTop=0;
+  $('#next').onclick=async()=>{$('#akte').classList.remove('on');SFX.creak(.5);await enterFloor(i+1)};
+}
+
+async function ending(){S.end=now();save();ambientStop();await blackout(1200);setMood('ghost','sc-exit');
+  SFX.creak(.6,2.4);await sleep(800);renderResults(true);await show('s-res');unblack();
+  setTimeout(()=>{SFX.box(SILENT,.42,22,.22)},1500);ambientLight()}
+function ambientLight(){if(!A.ctx||!A.on)return;const c=A.ctx;const w=c.createBufferSource();w.buffer=A.brown;w.loop=true;const bp=c.createBiquadFilter();bp.type='bandpass';bp.frequency.value=380;
+  const g=c.createGain();g.gain.value=.08;w.connect(bp);bp.connect(g);out(g,.4);w.start();A.amb.push(w,g)}
+
+function stars(t){const m=t.total/60;return m<=20&&t.errs<=4?5:m<=25?4:m<=30?3:m<=36?2:1}
+function verify(name,total,e,h){return H('V|'+name.trim().toLowerCase()+'|'+Math.round(total)+'|'+e+'|'+h,11).slice(-6).toUpperCase()}
+function renderResults(fromEnd){const t=totals();const st=stars(t);const code=verify(S.name,t.total,t.errs,t.hints);
+  const rows=ALL.map((F,i)=>{const r=S.rec[i]||{d:0,e:0,h:0};const fb=!r.done?'nicht erreicht':(r.e===0&&!r.h?'Souverän gelöst.':r.e<=2?(r.h?'Mit Edmunds Notiz gelöst.':'Gelöst, mit kleinen Unsicherheiten.'):'Wiederholen: '+F.review+'.');
+    return `<tr><td>${F.id==='exit'?'Ausgang':F.label}<div class="fb">${F.id==='exit'?'':fb}</div></td><td class="n">${r.done?fmt(r.d):'–'}</td><td class="n">${r.e}</td><td class="n">${r.h?'1':'0'}</td></tr>`}).join('');
+  $('#res').innerHTML=`${fromEnd?`<div class="paper" style="margin-bottom:24px"><div class="head"><span>LETZTE ZEILEN</span><span>Mitternacht</span></div>
+    <p>Du stehst draußen im Schnee. Hinter dir dreht sich die Tür ein letztes Mal. Auf der Schwelle liegt ein Zettel in Edmunds Handschrift:</p>
+    <p><i>„Geschichte spukt nur dort, wo man sie vergisst. Du hast dich erinnert, an eine Republik, die zu wenige verteidigten, und an die Menschen, die die Diktatur ermordete. Nimm das mit in die Weihnachtsnacht.“</i></p><p class="sig">E. A.</p></div><div class="candle"></div>`:''}
+  <div class="deco" style="margin-top:22px"><div class="floorno" style="text-align:center">AUSWERTUNG</div><h2 class="roomname" style="text-align:center">${esc(S.name)}</h2>
+   <div class="big">${fmt(t.total)}</div><div class="note" style="text-align:center">Gesamtzeit inkl. ${t.hints} × 1 Min. für Notizen · reine Spielzeit ${fmt(t.raw)}</div>
+   <div class="stars">${'★'.repeat(st)}${'☆'.repeat(5-st)}</div>
+   <table class="res"><tr><th>Etage</th><th class="n">Zeit</th><th class="n">Fehler</th><th class="n">Notiz</th></tr>${rows}
+   <tr><td><b>Summe</b></td><td class="n"><b>${fmt(t.raw)}</b></td><td class="n"><b>${t.errs}</b></td><td class="n"><b>${t.hints}</b></td></tr></table>
+   <div class="note" style="margin-top:14px">Prüfcode für deine Lehrkraft</div><div class="code">${code}</div>
+   <p class="note small">${new Date(S.end*1000).toLocaleString('de-DE')} · Mach jetzt einen Screenshot und poste ihn in Teams.</p>
+   <div class="rule">✦</div>
+   <div class="floorno" style="text-align:center;font-size:13px">FÜR DIE BESPRECHUNG</div>
+   <p class="q">Warum konnte die Weimarer Republik die Krisen 1919–1923 überstehen, aber nicht die Krise nach 1929?</p>
+   <p class="q">Machtübertragung oder Machtergreifung? Begründe mit den Ereignissen aus dem Telegrafenzimmer.</p>
+   <p class="q">Was unterscheidet einen Eroberungskrieg von einem Vernichtungskrieg?</p>
+  </div>`}
+
+/* ---------- teacher mode (?lehrer) ---------- */
+function teacher(){const sol=[['EG Rezeption','4874 (Art. 48 · 7 · 4)'],['1 Zimmer 1923','Luxemburg/Liebknecht → Kapp → Erzberger → Rathenau → Ruhr → Hitler-Putsch'],['2 Ballsaal','5786 (1925 · 78 · 6)'],['3 Wahlkampfbüro','26374 (2,6 % · 37,4 %)'],
+  ['4 Telegraf','Ernennung → Reichstagsbrand → Ermächtigungsgesetz → Gewerkschaften → Einparteienstaat → Führer'],['5 Tresor','3568 (1933 · 1935 · 1936 · 1938)'],['K Keller','Polen → Compiègne → UdSSR → USA → Stalingrad → D-Day → Kapitulation'],['Ausgang','24121946 (Schlüssel 2-4-1-2-1-9-4 + 6)']];
+  $('#teacher').innerHTML=`<div class="deco"><div class="floorno" style="text-align:center">LEHRKRAFT</div><h2 class="roomname" style="text-align:center">Lösungen & Prüfung</h2>
+  <table class="res">${sol.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')}</table><div class="rule">✦</div>
+  <p class="note">Prüfcode kontrollieren: Werte vom Screenshot eintragen (Gesamtzeit inkl. Notizen).</p>
+  <input type="text" id="vn" placeholder="Name genau wie im Screenshot"><input type="text" id="vt" placeholder="Gesamtzeit mm:ss" inputmode="numeric">
+  <input type="text" id="ve" placeholder="Fehler (Summe)" inputmode="numeric"><input type="text" id="vh" placeholder="Notizen (Summe)" inputmode="numeric">
+  <button class="btn" id="vb">Prüfen</button><div class="msg" id="vm"></div>
+  <p class="note">Die Zeit ist auf die Sekunde gerundet. Wenn der Code nicht passt, probiere ±1 Sekunde.</p>
+  <button class="btn ghost" id="vr">Spielstand auf diesem Gerät löschen</button></div>`;
+  $('#vb').onclick=()=>{const [m,s]=$('#vt').value.split(':').map(Number);const tot=m*60+s;const n=$('#vn').value,e=+$('#ve').value||0,h=+$('#vh').value||0;
+    const ok=[0,-1,1].map(d=>verify(n,tot+d,e,h));$('#vm').className='msg';$('#vm').innerHTML='Erwarteter Code: <b>'+ok[0]+'</b> (±1 s: '+ok[1]+' / '+ok[2]+')'};
+  $('#vr').onclick=()=>{clear();$('#vm').textContent='Gelöscht.'};
+  setMood('dim','sc-foyer');show('s-teacher')}
+
+/* ---------- boot ---------- */
+$('#snd').onclick=()=>{A.on=!A.on;$('#snd').style.opacity=A.on?1:.35;if(A.ctx){A.master.gain.setTargetAtTime(A.on?.9:0,A.ctx.currentTime,.1)}};
+$('#go').onclick=async()=>{const n=$('#name').value.trim();if(n.length<2){$('#name').focus();$('#name').style.borderColor='#d55';return}
+  audioInit();S={name:n,start:0,end:0,idx:-1,rec:[]};save();SFX.creak(.6,2.2);SFX.steps(5);
+  await blackout(1000);setMood('ghost','sc-foyer');ambient('ghost');await show('s-intro');unblack();
+  setTimeout(()=>SFX.box(SILENT.slice(0,8),.42,26,.16),800);typeLetter()};
+$('#enter').onclick=async()=>{S.start=now();save();$('#hud').classList.add('on');await enterFloor(0,true)};
+$('#resume').onclick=async()=>{audioInit();$('#hud').classList.add('on');await enterFloor(Math.max(0,S.idx),true)};
+
+(function boot(){const q=new URLSearchParams(location.search);
+  if(q.has('reset')){clear();history.replaceState(null,'',location.pathname)}
+  if(q.has('lehrer'))return teacher();
+  setMood('ghost','sc-foyer');const st=load();
+  if(st&&st.name){S=st;
+    if(S.end){renderResults(false);show('s-res');return}
+    if(S.start&&S.idx>=0){$('#rname').textContent=S.name;show('s-resume');return}}
+  show('s-start')})();
+</script>
+</body>
+</html>
