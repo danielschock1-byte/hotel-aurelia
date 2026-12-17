@@ -16,15 +16,15 @@
 - 15 Min. Auswertung: Screenshot in Teams posten, dann die drei Besprechungsfragen auf dem Ergebnisbildschirm
 
 ## Lösungen
-| Etage | Lösung | Schlüssel |
-|---|---|---|
-| EG Rezeption (1919) | 4874 (Art. 48 · 7 · 4) | 2 |
-| 1 Zimmer 1923 | Luxemburg/Liebknecht → Kapp-Putsch → Erzberger → Rathenau → Ruhrbesetzung → Hitler-Putsch | 4 |
-| 2 Ballsaal (1924–29) | 5786 (1925 · 78 · 6) | 1 |
-| 3 Wahlkampfbüro (1928–32) | 26374 (2,6 % · 37,4 %) | 2 |
-| 4 Telegrafenzimmer (1933/34) | Ernennung → Reichstagsbrand → Ermächtigungsgesetz → Gewerkschaften → Einparteienstaat → „Führer und Reichskanzler“ | 1 |
-| 5 Direktorenbüro (1933–39) | 3568 (1933 · 1935 · 1936 · 1938) | 9 |
-| Keller (1939–45) | Polen → Compiègne → UdSSR → Kriegserklärung USA → Stalingrad → D-Day → Kapitulation | 4 |
-| Ausgang | 24121946 (Schlüssel + 6 aus „1946“) | – |
+| Etage | Rätsel | Lösung | Buchstabe |
+|---|---|---|---|
+| EG Rezeption (1919) | Zuordnen | Präsident – 7 Jahre/Art. 48 · Reichstag – 4 Jahre/Gesetze · Reichsrat – Länder · Wahlvolk – ab 20/Volksentscheid | N |
+| 1 Zimmer 1923 | Zeitstrahl | Luxemburg/Liebknecht → Kapp-Putsch → Erzberger → Rathenau → Ruhrbesetzung → Hitler-Putsch | A |
+| 2 Ballsaal (1924–29) | Zuordnen | Dawes – Reparationen/Kredite · Locarno – Westgrenze · Hindenburg – Kaiser-General · Völkerbund – gleichberechtigt · Arbeitslosenversicherung – Sozialstaat | G |
+| 3 Wahlkampfbüro (1928–32) | Zuordnen | Rassismus · Antisemitismus · „Lebensraum“ · „Volksgemeinschaft“ · Führerprinzip – je Kernaussage | M |
+| 4 Telegrafenzimmer (1933/34) | Zeitstrahl | Ernennung → Reichstagsbrand → Ermächtigungsgesetz → Gewerkschaften → Einparteienstaat → „Führer und Reichskanzler“ | U |
+| 5 Direktorenbüro (1933–39) | Zuordnen | Arbeit und Brot – Arbeitsbeschaffung · Kanonen statt Butter – Vierjahresplan · Gefälligkeitsdiktatur – Aly · Appeasement – München · Hitler-Stalin-Pakt – Zusatzprotokoll | H |
+| Keller (1939–45) | Zeitstrahl | Polen → Compiègne → UdSSR → Kriegserklärung USA → Stalingrad → D-Day → Kapitulation | N |
+| Ausgang | Lösungswort | MAHNUNG | – |
 
 Jeder Hinweis kostet 1 Minute. Sterne: 5 = höchstens 20 Min. und höchstens 4 Fehler, 4 = bis 25 Min., 3 = bis 30 Min.

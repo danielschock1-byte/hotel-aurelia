@@ -125,6 +125,19 @@ input[type=text]{width:100%;font-family:var(--type);font-size:18px;padding:12px;
 .card.used{visibility:hidden;height:0;padding:0;margin:-4px 0}
 .pooltitle{font-family:var(--sc);color:var(--dim);font-size:13px;letter-spacing:1px;margin-top:16px}
 
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.chip{padding:9px 12px;border:1px solid var(--gold2);background:#1a140d;color:var(--paper);font-family:var(--type);font-size:14px;border-radius:3px}
+.chip b{font-family:var(--deco);font-weight:400;color:var(--gold);margin-right:4px}
+.chip.sel{background:var(--gold);color:#1d160c;box-shadow:0 0 14px rgba(201,165,76,.6)}.chip.sel b{color:#1d160c}
+.chip.done{opacity:.45}
+.mcard{text-align:left;padding:11px 12px 11px 48px;background:var(--paper);color:#2a2116;border:none;font-family:var(--fell);font-size:15.5px;line-height:1.3;box-shadow:2px 3px 0 rgba(0,0,0,.5);position:relative;min-height:48px}
+.mcard .badge{position:absolute;left:10px;top:50%;transform:translateY(-50%);width:28px;height:28px;border:1px dashed #8b7550;border-radius:50%;display:grid;place-items:center;font-family:var(--deco);font-size:15px}
+.mcard.set .badge{background:#2a2015;color:var(--gold);border:1px solid var(--gold)}
+.wslots{display:flex;gap:6px;justify-content:center;margin:18px 0 12px;cursor:pointer}
+.wslots span{width:38px;height:50px;border-bottom:2px solid var(--gold);display:grid;place-items:center;font-family:var(--deco);font-size:28px;color:var(--gold)}
+.wtiles{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.wtile{width:44px;height:56px;border-radius:16px 16px 5px 5px;border:none;background:linear-gradient(#b48d3c,#e7c978,#9c7a30);color:#2a1d08;font-family:var(--deco);font-size:24px;box-shadow:0 4px 10px rgba(0,0,0,.5)}
+.wtile.used{opacity:.2}
 /* Akte */
 #akte{position:fixed;inset:0;z-index:45;background:rgba(0,0,0,.82);display:none;align-items:flex-start;justify-content:center;overflow-y:auto;padding:calc(env(safe-area-inset-top) + 40px) 16px 30px}
 #akte.on{display:flex}
@@ -261,19 +274,21 @@ const H=(s,seed=7)=>{let a=0xdeadbeef^seed,b=0x41c6ce57^seed;for(let i=0;i<s.len
 const fmt=s=>{s=Math.max(0,Math.round(s));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const KEY='aurelia-1946-v1';
+const KEY='aurelia-1946-v2';
 const PENALTY=60;
 
 /* ---------- content ---------- */
 const FLOORS=[
  {id:'foyer',floor:'EG',label:'Erdgeschoss',room:'Die Rezeption',era:'1919 · Gründung der Republik',mood:'ghost',scene:'sc-foyer',
-  story:'Hinter dem Empfangstresen hängt ein <em>Schlüsselkasten aus Messing</em>, mit einem Zahlenschloss gesichert. Daneben liegt eine vergilbte Ausgabe der <em>Reichsverfassung vom 11. August 1919</em>. Jemand hat mit Bleistift an den Rand geschrieben: „Wer die Verfassung kennt, kennt den Code.“',
-  task:'Der Kasten öffnet sich mit drei Zahlen aus der Verfassung, hintereinander eingegeben:',
-  type:'lock',groups:[2,1,1],hash:'22g4vmpfves',
-  clues:['der Artikel, mit dem der Reichspräsident Notverordnungen erlassen konnte','die Amtszeit des Reichspräsidenten in Jahren','die Wahlperiode des Reichstags in Jahren'],
-  hint:'Der Notverordnungs-Artikel hat zwei Ziffern und beginnt mit einer 4. Der Präsident blieb deutlich länger im Amt als ein Reichstag.',
-  akte:'<b>Art. 48 · 7 Jahre · 4 Jahre.</b> Die Weimarer Verfassung brachte Volkssouveränität, Frauenwahlrecht und Grundrechte. Aber der direkt gewählte Reichspräsident (7 Jahre) konnte mit Art. 48 am Reichstag (4 Jahre) vorbei regieren und ihn auflösen. Eine „Verfassung ohne Entscheidung“? Ab 1930 regierten die Präsidialkabinette fast nur noch mit Art. 48.',
-  review:'Verfassungsorgane und Machtverteilung der Weimarer Verfassung (Art. 48, Präsident, Reichstag)',key:'2'},
+  story:'Hinter dem Empfangstresen hängt ein <em>Schlüsselkasten aus Messing</em>. Daneben liegt eine vergilbte Ausgabe der <em>Reichsverfassung vom 11. August 1919</em>. Die Messingschilder der Haken sind heruntergefallen. Jemand hat an den Rand gekritzelt: „Wer die Verfassung kennt, hängt sie richtig auf.“',
+  task:'Ordne jedem Verfassungsorgan seine Rolle zu: Tippe erst ein Schild oben an, dann die passende Beschreibung.',
+  type:'match',
+  lefts:[['p','Reichspräsident'],['r','Reichstag'],['s','Reichsrat'],['w','Wahlvolk']],
+  rights:[['mu','vertritt die Länder bei der Gesetzgebung'],['ej','Männer und Frauen ab 20 – wählen Parlament und Staatsoberhaupt direkt, können Volksentscheide herbeiführen'],['xo','für 7 Jahre gewählt – Notverordnungen nach Art. 48, kann das Parlament auflösen'],['kp','für 4 Jahre gewählt – beschließt Gesetze, die Regierung braucht sein Vertrauen']],
+  hash:{p:'1rtkssg205k',r:'jfb61upimd',s:'93cmwmd6x3',w:'1evda603g5n'},
+  hint:'Das Organ mit Art. 48 wurde für die längste Zeit gewählt. Die Länder hatten ein eigenes Organ, das auf „-rat“ endet.',
+  akte:'Die Weimarer Verfassung brachte Volkssouveränität, Frauenwahlrecht und Grundrechte. Aber der direkt gewählte Reichspräsident (7 Jahre) konnte mit Art. 48 am Reichstag vorbei regieren und ihn auflösen. Eine „Verfassung ohne Entscheidung“? Ab 1930 regierten die Präsidialkabinette fast nur noch mit Art. 48.',
+  review:'Verfassungsorgane und Machtverteilung der Weimarer Verfassung (Art. 48, Präsident, Reichstag)',key:'N'},
  {id:'krise',floor:'1',label:'1. Etage',room:'Zimmer 1923',era:'1919 – 1923 · Krisenjahre',mood:'ghost',scene:'sc-krise',
   story:'Der Teppich ist übersät mit Geldscheinen: <em>1 Million Mark, 50 Milliarden Mark</em>. Ein Kilo Brot kostete im Dezember 1923 399 Milliarden Mark. Das Fenster klappert. Auf dem Nachttisch liegen sechs Zeitungsausschnitte, vom Wind durcheinandergeweht.',
   task:'Bring die Meldungen in die richtige Reihenfolge. Tippe sie vom frühesten zum spätesten Ereignis an.',
@@ -281,23 +296,27 @@ const FLOORS=[
   items:[['ul','Frankreich und Belgien besetzen das Ruhrgebiet'],['zo','Rechtsextreme ermorden Matthias Erzberger, Unterzeichner des Waffenstillstands'],['fe','Hitler-Putsch in München scheitert an der Feldherrnhalle'],['qx','Freikorps ermorden Rosa Luxemburg und Karl Liebknecht'],['bh','Außenminister Walther Rathenau auf offener Straße erschossen'],['ma','Kapp-Putsch in Berlin – ein Generalstreik bringt ihn zum Scheitern']],
   hint:'Die politischen Morde begannen schon im ersten Monat der Republik. Ruhrbesetzung und Hitler-Putsch gehören beide ins Jahr 1923, und der Putsch kam zuletzt.',
   akte:'<b>Jan. 1919 Luxemburg/Liebknecht · März 1920 Kapp-Putsch · Aug. 1921 Erzberger · Juni 1922 Rathenau · Jan. 1923 Ruhrbesetzung · Nov. 1923 Hitler-Putsch.</b> Terror von rechts, Putsche, Aufstände, Besatzung und Hyperinflation: Die Republik überstand 1923 dank Generalstreik, loyaler Beamter und der Rentenmark. Sie blieb aber eine „Republik ohne Republikaner“.',
-  review:'Chronologie der Krisenjahre 1919–1923 (Morde, Putsche, Ruhrbesetzung, Inflation)',key:'4'},
+  review:'Chronologie der Krisenjahre 1919–1923 (Morde, Putsche, Ruhrbesetzung, Inflation)',key:'A'},
  {id:'ball',floor:'2',label:'2. Etage',room:'Der Ballsaal',era:'1924 – 1929 · „Goldene Zwanziger“',mood:'ghost',scene:'sc-ball',
-  story:'Ein <em>Kronleuchter</em> schwingt, obwohl kein Luftzug geht. Irgendwo verklingt ein Foxtrott. Auf der Bühne steht ein Grammophon mit Schloss. Am Trichter klebt ein Zettel: <em>„Die Musik spielt nur für Kenner der goldenen Jahre.“</em>',
-  task:'Das Grammophon-Schloss braucht drei Zahlen, hintereinander eingegeben:',
-  type:'lock',groups:[1,2,1],hash:'25fun2i2jzt',
-  clues:['die letzte Ziffer des Jahres der Verträge von Locarno','Hindenburgs Alter bei seiner Wahl zum Reichspräsidenten','die Zahl der Kabinette (Regierungen) zwischen 1924 und 1930'],
-  hint:'Locarno und Hindenburgs Wahl fallen ins selbe Jahr. Hindenburg war fast 80. Bei den Kabinetten kommt ungefähr eines pro Jahr.',
-  akte:'<b>1925 · 78 Jahre · 6 Kabinette.</b> Dawes-Plan, Locarno und der Beitritt zum Völkerbund (1926) brachten Stresemann außenpolitische Erfolge. Doch mit Hindenburg stand ein Kaiser-General an der Staatsspitze, sechs Kabinette in sechs Jahren zeigten die Schwäche, und der Aufschwung lief auf Pump. Es war eine <i>relative</i> Stabilisierung.',
-  review:'Weimar 1924–1929: Locarno, Hindenburgs Wahl, Regierungswechsel',key:'1'},
+  story:'Ein <em>Kronleuchter</em> schwingt, obwohl kein Luftzug geht. Irgendwo verklingt ein Foxtrott. Auf der Bühne liegen Schallplatten neben ihren Hüllen, alle vertauscht. Am Grammophon klebt ein Zettel: <em>„Die Musik spielt nur für Kenner der goldenen Jahre.“</em>',
+  task:'Steck jede Platte in die richtige Hülle: Tippe erst ein Ereignis oben an, dann seine Bedeutung für die Republik.',
+  type:'match',
+  lefts:[['da','Dawes-Plan 1924'],['lo','Verträge von Locarno 1925'],['hi','Wahl Hindenburgs 1925'],['vb','Aufnahme in den Völkerbund 1926'],['al','Arbeitslosenversicherung 1927']],
+  rights:[['ty','Ein Kaiser-General steht an der Staatsspitze – eine Niederlage der Demokraten'],['gf','Ausbau des Sozialstaats, stärkt vor allem die Arbeiterschaft'],['qz','Reparationen neu geregelt, amerikanische Kredite fließen'],['cb','Deutschland ist wieder gleichberechtigt in der Staatengemeinschaft'],['wn','Westgrenze anerkannt, Rheinland entmilitarisiert – die Ostgrenze bleibt offen']],
+  hash:{da:'1txakclwlkq',lo:'d7u8emvkpc',hi:'ogn6f7tm0y',vb:'2vvgle61g3',al:'6zlnyni3ad'},
+  hint:'Stresemanns Außenpolitik: erst das Geld (Reparationen), dann die Grenzen, dann die Staatengemeinschaft. Hindenburg war Generalfeldmarschall im Ersten Weltkrieg.',
+  akte:'Dawes-Plan, Locarno und der Völkerbund brachten Stresemann außenpolitische Erfolge, die Arbeitslosenversicherung stärkte den Sozialstaat. Doch mit Hindenburg stand ein Kaiser-General an der Staatsspitze, sechs Kabinette in sechs Jahren zeigten die Schwäche, und der Aufschwung lief auf Pump. Es war eine <i>relative</i> Stabilisierung.',
+  review:'Weimar 1924–1929: Dawes-Plan, Locarno, Völkerbund, Hindenburgs Wahl',key:'G'},
  {id:'salon',floor:'3',label:'3. Etage',room:'Das Wahlkampfbüro',era:'1928 – 1932 · Aufstieg der NSDAP',mood:'dim',scene:'sc-salon',
-  story:'Zerrissene Wahlplakate an den Wänden: <em>„Der Schlag muss sitzen!“</em> In der Ecke steht eine verplombte <em>Wahlurne</em> mit fünfstelligem Schloss. Auf dem Deckel steht eingeritzt: „Wie wurde aus einer Splitterpartei die stärkste Fraktion?“',
-  task:'Gib die beiden Reichstagswahl-Ergebnisse der NSDAP in Prozent ein, jeweils <b>ohne Komma</b>:',
-  type:'lock',groups:[2,3],hash:'7tsev0cyva',
-  clues:['das Ergebnis der NSDAP bei der Reichstagswahl 1928','das Ergebnis der NSDAP bei der Reichstagswahl im Juli 1932'],
-  hint:'1928 blieb die NSDAP unter 3 %. Im Juli 1932 wählte mehr als ein Drittel der Wähler die Partei.',
-  akte:'<b>2,6 % → 37,4 %.</b> Weltwirtschaftskrise, Massenarbeitslosigkeit und die Krise der Demokratie trieben der NSDAP Wähler zu. Ihre Propaganda versprach eine „Volksgemeinschaft“. Das Weltbild dahinter bestand aus Rassismus, Antisemitismus, „Lebensraum“-Denken und dem Führerprinzip. Inklusion und Exklusion waren zwei Seiten derselben Ideologie.',
-  review:'Aufstieg der NSDAP: Wahlergebnisse und Ursachen, Kernelemente der Ideologie',key:'2'},
+  story:'Zerrissene Wahlplakate an den Wänden: <em>„Der Schlag muss sitzen!“</em> 1928 erhielt die NSDAP 2,6 %, im Juli 1932 37,4 % der Stimmen. Auf dem Schreibtisch liegt ein Aktenordner „Weltanschauung“. Die Registerblätter sind herausgerissen.',
+  task:'Ordne jedem Element der NS-Ideologie seine Kernaussage zu: Tippe erst einen Begriff oben an, dann die passende Erklärung.',
+  type:'match',
+  lefts:[['ra','Rassismus'],['an','Antisemitismus'],['le','„Lebensraum“'],['vg','„Volksgemeinschaft“'],['fp','Führerprinzip']],
+  rights:[['ud','Klassengegensätze sollen verschwinden – „Gemeinschaftsfremde“ werden ausgeschlossen'],['sl','Eroberung und Besiedlung von Gebieten im Osten Europas'],['yh','keine Gewaltenteilung, unbedingter Gehorsam gegenüber einem Einzelnen'],['ob','Einteilung der Menschen in „höher-“ und „minderwertige Rassen“ im ewigen Kampf'],['iv','Juden werden rassenbiologisch abgewertet und zum angeblichen „Hauptfeind“ erklärt']],
+  hash:{ra:'121orsd74lq',an:'1lulyca4f2t',le:'28j50kr4afh',vg:'1cxefkos2bl',fp:'11x1f1l7dv6'},
+  hint:'„Lebensraum“ meint Gebiete, nicht Menschen. Die „Volksgemeinschaft“ versprach Gleichheit, aber nur für einige.',
+  akte:'Weltwirtschaftskrise, Massenarbeitslosigkeit und die Krise der Demokratie trieben der NSDAP Wähler zu: von 2,6 % (1928) auf 37,4 % (Juli 1932). Ihre Propaganda versprach eine „Volksgemeinschaft“. Das Weltbild dahinter bestand aus Rassismus, Antisemitismus, „Lebensraum“-Denken und dem Führerprinzip. Inklusion und Exklusion waren zwei Seiten derselben Ideologie.',
+  review:'Aufstieg der NSDAP und Kernelemente der NS-Ideologie',key:'M'},
  {id:'tele',floor:'4',label:'4. Etage',room:'Das Telegrafenzimmer',era:'1933 – 1934 · Errichtung der Diktatur',mood:'dim',scene:'sc-tele',
   story:'Ein <em>Fernschreiber</em> beginnt von selbst zu rattern. Papier quillt heraus, sechs Schlagzeilen hintereinander, aber in falscher Reihenfolge. Achtzehn Monate, die eine Republik beendeten.',
   task:'Ordne die Schlagzeilen chronologisch. Tippe sie vom frühesten zum spätesten Ereignis an.',
@@ -305,15 +324,17 @@ const FLOORS=[
   items:[['ve','Reichstag beschließt das Ermächtigungsgesetz – nur die SPD stimmt dagegen'],['pu','Hindenburg gestorben – Hitler ist nun „Führer und Reichskanzler“'],['an','Reichstag in Flammen – Notverordnung setzt Grundrechte außer Kraft'],['ky','Gesetz gegen die Neubildung von Parteien – NSDAP einzige Partei'],['ri','Hindenburg ernennt Hitler zum Reichskanzler'],['do','SA besetzt Gewerkschaftshäuser – Gewerkschaften zerschlagen']],
   hint:'Bis auf die letzte Meldung geschah alles 1933. Ohne ausgeschaltete Grundrechte kein Ermächtigungsgesetz: Zuerst brannte der Reichstag.',
   akte:'<b>30.1.1933 Ernennung · 27./28.2. Reichstagsbrand · 23.3. Ermächtigungsgesetz · 2.5. Gewerkschaften · 14.7. Einparteienstaat · 2.8.1934 „Führer und Reichskanzler“.</b> Die NSDAP verband den Schein der Legalität mit Terror. Reichstagsbrandverordnung und Ermächtigungsgesetz wurden die Rechtsgrundlagen der Diktatur. Ernst Fraenkel nannte die Verordnung die „Verfassungsurkunde des Dritten Reiches“.',
-  review:'Etappen der Diktaturerrichtung 1933/34 und Doppelstrategie aus Legalität und Terror',key:'1'},
+  review:'Etappen der Diktaturerrichtung 1933/34 und Doppelstrategie aus Legalität und Terror',key:'U'},
  {id:'tresor',floor:'5',label:'5. Etage',room:'Das Büro des Direktors',era:'1933 – 1939 · Wirtschaft und Außenpolitik',mood:'dim',scene:'sc-tresor',
-  story:'Ein schwerer <em>Tresor</em>. Auf dem Schreibtisch liegt eine britische Karikatur von 1936: Hitler steigt <em>„Stepping Stones to Glory“</em> hinauf, Stein für Stein, während die Demokratien sich ducken. Auf jedem Stein stand einst eine Jahreszahl. Lesbar ist nur noch die <em>letzte Ziffer</em>.',
-  task:'Der Tresor öffnet sich mit der jeweils <b>letzten Ziffer</b> der Jahreszahl, in dieser Reihenfolge:',
-  type:'lock',groups:[1,1,1,1],hash:'tuyer21a02',
-  clues:['Deutschland tritt aus dem Völkerbund aus','Einführung der allgemeinen Wehrpflicht','Einmarsch in das entmilitarisierte Rheinland','„Anschluss“ Österreichs und Münchener Abkommen'],
-  hint:'Der erste Stein trägt das Jahr der Machtübertragung, der letzte das Jahr des Münchener Abkommens. Rheinland und Olympische Spiele fallen ins selbe Jahr.',
-  akte:'<b>1933 · 1935 · 1936 · 1938.</b> Nach außen hielt Hitler Friedensreden, in Wirklichkeit brach er Verträge und rüstete auf: eine Doppelstrategie. „Kanonen statt Butter“ hieß Schulden, Verzicht und Raub, vor allem an jüdischen Familien. Großbritannien und Frankreich antworteten bis 1939 mit Appeasement.',
-  review:'NS-Außenpolitik 1933–1938 (Doppelstrategie, Versailles-Bruch, Appeasement) und Aufrüstung',key:'9'},
+  story:'Der <em>Tresor</em> steht offen. Herausgefallen sind Aktendeckel mit Schlagworten und lose Blätter. Auf dem Schreibtisch liegt eine britische Karikatur von 1936: Hitler steigt <em>„Stepping Stones to Glory“</em> hinauf, Stein für Stein, während die Demokratien sich ducken.',
+  task:'Leg jedes Blatt in den richtigen Aktendeckel: Tippe erst ein Schlagwort oben an, dann die passende Erklärung.',
+  type:'match',
+  lefts:[['ab','„Arbeit und Brot“'],['kb','„Kanonen statt Butter“'],['gd','„Gefälligkeitsdiktatur“'],['ap','Appeasement'],['hs','Hitler-Stalin-Pakt']],
+  rights:[['zm','Großbritannien und Frankreich geben nach, z. B. im Münchener Abkommen 1938'],['dw','Geheimes Zusatzprotokoll 1939: Osteuropa wird aufgeteilt'],['nx','Arbeitsbeschaffung durch Autobahnbau, Wehrpflicht und Reichsarbeitsdienst'],['pe','These von Götz Aly: Zustimmung durch materielle Vorteile, finanziert auch durch Raub'],['rk','Vierjahresplan 1936: Aufrüstung hat Vorrang vor dem Konsum']],
+  hash:{ab:'t1xdmrwt8k',kb:'ihwnmkjj2k',gd:'19n9x5r9ysl',ap:'1ndw2c7lpui',hs:'1rzixi3zbhl'},
+  hint:'„Kanonen“ steht für Rüstung, „Butter“ für Konsum. Appeasement heißt übersetzt „Beschwichtigung“.',
+  akte:'Nach außen hielt Hitler Friedensreden, in Wirklichkeit brach er Verträge und rüstete auf: eine Doppelstrategie. „Kanonen statt Butter“ hieß Schulden, Verzicht und Raub, vor allem an jüdischen Familien. Ob das Regime eine „Gefälligkeitsdiktatur“ war, ist umstritten (Aly vs. Tooze). Die Westmächte antworteten bis 1939 mit Appeasement, und der Hitler-Stalin-Pakt machte den Weg in den Krieg frei.',
+  review:'NS-Wirtschaftspolitik, Doppelstrategie, Appeasement und Hitler-Stalin-Pakt',key:'H'},
  {id:'keller',floor:'K',label:'Keller',room:'Der Luftschutzkeller',era:'1939 – 1945 · Expansions- und Vernichtungskrieg',mood:'serious',scene:'sc-keller',
   story:'Im Keller ist es still. Kein Knarren, kein Wind. An der Wand hängt eine Karte Europas, daneben liegen Kärtchen mit Ereignissen des Krieges. Hier geht es nicht um Gespenster, sondern um <em>mehr als 60 Millionen Tote</em>.',
   task:'Ordne die Ereignisse des Zweiten Weltkriegs chronologisch.',
@@ -321,20 +342,20 @@ const FLOORS=[
   items:[['ga','Kapitulation der 6. Armee in Stalingrad'],['sa','Deutscher Überfall auf Polen'],['tu','Landung der Alliierten in der Normandie (D-Day)'],['ni','Deutschland erklärt den USA den Krieg'],['mo','Bedingungslose Kapitulation der Wehrmacht'],['lo','Waffenstillstand von Compiègne nach dem Westfeldzug'],['ze','Überfall auf die Sowjetunion („Unternehmen Barbarossa“)']],
   hint:'Der Überfall auf die Sowjetunion (Sommer 1941) kam ein halbes Jahr vor der Kriegserklärung an die USA. Stalingrad liegt zwischen der Kriegserklärung an die USA und dem D-Day.',
   akte:'<b>1.9.1939 Polen · Juni 1940 Compiègne · 22.6.1941 UdSSR · 11.12.1941 USA · Febr. 1943 Stalingrad · 6.6.1944 D-Day · 8.5.1945 Kapitulation.</b> Im Osten führte das NS-Regime einen Expansions- und Vernichtungskrieg. Kommissarbefehl und Kriegsgerichtsbarkeitserlass brachen das Völkerrecht, Juden und weitere Gruppen wurden planmäßig ermordet, und der „Generalplan Ost“ sah Vertreibung und Versklavung vor. Der Krieg forderte mehr als 60 Millionen Tote.',
-  review:'Phasen des Zweiten Weltkriegs und Merkmale des Vernichtungskrieges',key:'4'}
+  review:'Phasen des Zweiten Weltkriegs und Merkmale des Vernichtungskrieges',key:'N'}
 ];
 const FINAL={id:'exit',floor:'',label:'Ausgang',room:'Die Drehtür',era:'Heiligabend 1946',mood:'ghost',scene:'sc-exit',
-  story:'Oben im Foyer flackert die Kerze. Die Drehtür nach draußen ist mit einem <em>achtstelligen Schloss</em> versperrt. Draußen fällt Schnee auf die Trümmer.',
-  task:'Sieben Ziffern hängen an deinem Schlüsselbund. Die achte kennst du aus Edmunds Brief: die letzte Ziffer des Jahres, in dem er schrieb. Zusammen ergeben sie das Datum dieser Nacht.',
-  type:'lock',groups:[2,2,4],hash:'1sl2cjj96cn',clues:[],
-  hint:'Lies die acht Ziffern als Datum: TT MM JJJJ.',
+  story:'Oben im Foyer flackert die Kerze. Die Drehtür nach draußen ist verschlossen. In das Messing sind sieben leere Felder graviert. Draußen fällt Schnee auf die Trümmer.',
+  task:'Sieben Buchstaben hängen an deinem Schlüsselbund. Richtig geordnet ergeben sie das Wort, das Edmund dir mitgeben will. Tippe die Buchstaben in der richtigen Reihenfolge an.',
+  type:'word',hash:'1xg9cx3vkqf',
+  hint:'Das Wort beginnt mit M und endet auf -UNG. Ein Denkmal, das an Verbrechen erinnert, heißt auch Mahnmal.',
   review:'Abschluss',key:''};
 const ALL=[...FLOORS,FINAL];
 
 const LETTER=[
  'Wer immer dies findet,',
  'ich bin über Weihnachten aus Cambridge nach Berlin gekommen, um im Hotel Aurelia nach Akten zu suchen. Dieses Haus hat alles gesehen: die Gründung der Republik 1919, ihre Krisen, ihren Glanz, ihren Untergang, die Diktatur und den Krieg.',
- 'Seit Tagen höre ich Schritte in leeren Fluren. Die Türen öffnen sich nur dem, der die Geschichte des Hauses kennt. An jeder Tür habe ich eine Notiz hinterlassen, und an jedem Schloss hängt ein Schlüssel mit einer Ziffer. Sammle sie: Sie öffnen den Ausgang.',
+ 'Seit Tagen höre ich Schritte in leeren Fluren. Die Türen öffnen sich nur dem, der die Geschichte des Hauses kennt. An jeder Tür habe ich eine Notiz hinterlassen, und an jedem Schloss hängt ein Schlüssel mit einem Buchstaben. Sammle sie: Zusammen öffnen sie den Ausgang.',
  'Beeil dich. Um Mitternacht ist Heiligabend vorbei.'
 ];
 
@@ -501,9 +522,16 @@ function renderRoom(F,i){
   <div class="deco"><p class="story">${F.story}</p><div class="task">${F.task}</div>`;
   if(F.type==='lock'){
     if(F.clues.length)h+=`<ul class="clues">${F.clues.map((c,k)=>`<li><b>${k+1}</b>${c}</li>`).join('')}</ul>`;
-    if(F.id==='exit')h+=keyring();
     let w=0;const n=F.groups.reduce((a,b)=>a+b,0);h+=`<div class="lock${n>5?' many':''}" id="lock">`+F.groups.map((g,gi)=>`<div class="grp">${F.clues.length?`<span class="gl">${gi+1}</span>`:''}`+Array.from({length:g},()=>{const k=w++;return `<div class="wheel"><button data-w="${k}" data-d="1" aria-label="hoch">▲</button><div class="d" id="d${k}">0</div><button data-w="${k}" data-d="-1" aria-label="runter">▼</button></div>`}).join('')+`</div>`).join('')+`</div>`;
     h+=`<div class="msg" id="msg"></div><button class="btn" id="try">${F.id==='exit'?'Tür öffnen':'Schloss öffnen'}</button>`;
+  } else if(F.type==='match'){
+    h+=`<div class="pooltitle">SCHILDER</div><div class="chips" id="chips">${F.lefts.map(([id,t],k)=>`<button class="chip" data-l="${id}"><b>${'ABCDE'[k]}</b> ${t}</button>`).join('')}</div>
+    <div class="pooltitle">BESCHREIBUNGEN</div><div class="pool" id="mpool">${F.rights.map(([id,t])=>`<button class="mcard" data-r="${id}"><span class="badge"></span>${t}</button>`).join('')}</div>
+    <div class="msg" id="msg"></div><button class="btn" id="try" disabled>Zuordnung prüfen</button>`;
+  } else if(F.type==='word'){
+    const L=ALL.slice(0,7).map(x=>x.key);
+    h+=`<div class="wslots" id="wslots">${L.map(()=>'<span></span>').join('')}</div><div class="wtiles" id="wtiles">${L.map((c,k)=>`<button class="wtile" data-k="${k}">${c}</button>`).join('')}</div>
+    <div class="msg" id="msg"></div><button class="btn" id="try" disabled>Tür öffnen</button>`;
   } else {
     h+=`<div class="pooltitle">${F.mood==='serious'?'KÄRTCHEN':'ZEITUNGSAUSSCHNITTE'}</div><div class="pool" id="pool">`+
     F.items.map(([id,t])=>`<button class="card" data-id="${id}">${t}</button>`).join('')+`</div>
@@ -514,7 +542,7 @@ function renderRoom(F,i){
   if(F.id!=='exit')h+=`<div style="margin-top:22px;text-align:center" class="note">Schlüsselbund</div>${keyring()}`;
   $('#room').innerHTML=h;
   $('#hint').onclick=()=>{if(!R.h){R.h=1;save();SFX.whisper()}$('#hinttxt').style.display='block';$('#hint').textContent='📜 Edmunds Notiz'};
-  if(F.type==='lock')bindLock(F,i);else bindTimeline(F,i);
+  if(F.type==='lock')bindLock(F,i);else if(F.type==='match')bindMatch(F,i);else if(F.type==='word')bindWord(F,i);else bindTimeline(F,i);
 }
 
 function bindLock(F,i){const n=F.groups.reduce((a,b)=>a+b,0);const v=Array(n).fill(0);
@@ -522,6 +550,27 @@ function bindLock(F,i){const n=F.groups.reduce((a,b)=>a+b,0);const v=Array(n).fi
   $('#try').onclick=()=>{const code=v.join('');if(H('L'+code)===F.hash)solved(F,i);else{S.rec[i].e++;save();SFX.wrong();const l=$('#lock');l.classList.remove('shake');void l.offsetWidth;l.classList.add('shake');
     $('#msg').textContent=['Das Schloss klemmt.','Nichts rührt sich.','Irgendwo lacht jemand leise.','Falsch. Lies die Hinweise noch einmal.'][Math.min(3,S.rec[i].e-1)];
     if(F.mood==='ghost'&&Math.random()<.5)flicker()}};
+}
+function bindMatch(F,i){const asg={};let sel=null;const lab=id=>'ABCDE'[F.lefts.findIndex(x=>x[0]===id)];
+  const draw=()=>{document.querySelectorAll('.chip').forEach(c=>{c.classList.toggle('sel',c.dataset.l===sel);c.classList.toggle('done',Object.values(asg).includes(c.dataset.l))});
+    document.querySelectorAll('.mcard').forEach(c=>{const l=asg[c.dataset.r];c.classList.toggle('set',!!l);c.classList.remove('right','wrongm');c.querySelector('.badge').textContent=l?lab(l):''});
+    $('#try').disabled=Object.keys(asg).length!==F.lefts.length};
+  $('#chips').onclick=e=>{const c=e.target.closest('.chip');if(!c)return;sel=sel===c.dataset.l?null:c.dataset.l;SFX.click();draw()};
+  $('#mpool').onclick=e=>{const c=e.target.closest('.mcard');if(!c)return;const r=c.dataset.r;$('#msg').textContent='';
+    if(!sel){if(asg[r]){delete asg[r];SFX.click();draw()}else $('#msg').textContent='Tippe zuerst oben ein Schild an.';return}
+    for(const k in asg)if(asg[k]===sel)delete asg[k];asg[r]=sel;sel=null;SFX.type();draw()};
+  $('#try').onclick=()=>{let right=0;for(const r in asg){if(H('M'+asg[r]+':'+r)===F.hash[asg[r]])right++}
+    if(right===F.lefts.length)return solved(F,i);
+    S.rec[i].e++;save();SFX.wrong();$('#msg').textContent=`${right} von ${F.lefts.length} Zuordnungen stimmen. Tippe eine Beschreibung an, um die Zuordnung zu lösen.`;
+    if(F.mood==='ghost')flicker()};
+}
+function bindWord(F,i){const ord=[];const L=ALL.slice(0,7).map(x=>x.key);
+  const draw=()=>{[...document.querySelectorAll('#wslots span')].forEach((s,k)=>s.textContent=ord[k]!==undefined?L[ord[k]]:'');
+    document.querySelectorAll('.wtile').forEach(t=>t.classList.toggle('used',ord.includes(+t.dataset.k)));$('#try').disabled=ord.length!==L.length};
+  $('#wtiles').onclick=e=>{const t=e.target.closest('.wtile');if(!t||ord.includes(+t.dataset.k))return;ord.push(+t.dataset.k);SFX.click();draw()};
+  $('#wslots').onclick=()=>{ord.pop();SFX.click();$('#msg').textContent='';draw()};
+  $('#try').onclick=()=>{const w=ord.map(k=>L[k]).join('');if(H('W'+w)===F.hash)return solved(F,i);
+    S.rec[i].e++;save();SFX.wrong();$('#msg').textContent='Die Tür bleibt zu. Tippe auf die Felder, um den letzten Buchstaben zu entfernen.';flicker()};
 }
 function bindTimeline(F,i){const order=[];const slots=[...document.querySelectorAll('.slot')];
   const draw=()=>{slots.forEach((s,k)=>{const id=order[k];s.classList.toggle('filled',!!id);s.classList.remove('right');s.textContent=id?F.items.find(x=>x[0]===id)[1]:'';s.dataset.id=id||''});
@@ -544,7 +593,7 @@ async function solved(F,i){const R=S.rec[i];R.done=true;R.d=now()-R.s;save();
   $('#aktepaper').innerHTML=`<div class="head"><span>AKTE · ${F.label.toUpperCase()}</span><span>${F.era.split('·')[0].trim()}</span></div>
    ${serious?'':'<div class="stamp">GEPRÜFT</div>'}
    <p style="margin-top:${serious?0:46}px">${F.akte}</p>
-   <div class="keytag"><div class="tag">${F.key}</div><div>Am Schloss hing ein Schlüssel.<br>Merke dir die Ziffer: <b>${F.key}</b><br><span style="color:#5b4a30">Zeit: ${fmt(R.d)} · Fehlversuche: ${R.e}${R.h?' · Notiz gelesen':''}</span></div></div>
+   <div class="keytag"><div class="tag">${F.key}</div><div>Dafür bekommst du einen Schlüssel.<br>Merke dir den Buchstaben: <b>${F.key}</b><br><span style="color:#5b4a30">Zeit: ${fmt(R.d)} · Fehlversuche: ${R.e}${R.h?' · Notiz gelesen':''}</span></div></div>
    <button class="btn" id="next" style="color:#2b2216;border-color:#6b5228;background:linear-gradient(#e9d9b0,#cdb88a)">${i===6?'Zurück nach oben':'Zum Aufzug'}</button>`;
   $('#akte').classList.add('on');$('#akte').scrollTop=0;
   $('#next').onclick=async()=>{$('#akte').classList.remove('on');SFX.creak(.5);await enterFloor(i+1)};
@@ -579,8 +628,8 @@ function renderResults(fromEnd){const t=totals();const st=stars(t);const code=ve
   </div>`}
 
 /* ---------- teacher mode (?lehrer) ---------- */
-function teacher(){const sol=[['EG Rezeption','4874 (Art. 48 · 7 · 4)'],['1 Zimmer 1923','Luxemburg/Liebknecht → Kapp → Erzberger → Rathenau → Ruhr → Hitler-Putsch'],['2 Ballsaal','5786 (1925 · 78 · 6)'],['3 Wahlkampfbüro','26374 (2,6 % · 37,4 %)'],
-  ['4 Telegraf','Ernennung → Reichstagsbrand → Ermächtigungsgesetz → Gewerkschaften → Einparteienstaat → Führer'],['5 Tresor','3568 (1933 · 1935 · 1936 · 1938)'],['K Keller','Polen → Compiègne → UdSSR → USA → Stalingrad → D-Day → Kapitulation'],['Ausgang','24121946 (Schlüssel 2-4-1-2-1-9-4 + 6)']];
+function teacher(){const sol=[['EG Rezeption','Präsident – 7 Jahre/Art. 48 · Reichstag – 4 Jahre/Gesetze · Reichsrat – Länder · Wahlvolk – ab 20, Volksentscheid'],['1 Zimmer 1923','Luxemburg/Liebknecht → Kapp → Erzberger → Rathenau → Ruhr → Hitler-Putsch'],['2 Ballsaal','Dawes – Reparationen/Kredite · Locarno – Westgrenze · Hindenburg – Kaiser-General · Völkerbund – gleichberechtigt · ALV – Sozialstaat'],['3 Wahlkampfbüro','Rassismus – „Rassen“ · Antisemitismus – „Hauptfeind“ · Lebensraum – Osten · Volksgemeinschaft – Ausschluss · Führerprinzip – Gehorsam'],
+  ['4 Telegraf','Ernennung → Reichstagsbrand → Ermächtigungsgesetz → Gewerkschaften → Einparteienstaat → Führer'],['5 Tresor','Arbeit und Brot – Arbeitsbeschaffung · Kanonen statt Butter – Vierjahresplan · Gefälligkeitsdiktatur – Aly · Appeasement – München · Pakt – Zusatzprotokoll'],['K Keller','Polen → Compiègne → UdSSR → USA → Stalingrad → D-Day → Kapitulation'],['Ausgang','MAHNUNG (Buchstaben N-A-G-M-U-H-N)']];
   $('#teacher').innerHTML=`<div class="deco"><div class="floorno" style="text-align:center">LEHRKRAFT</div><h2 class="roomname" style="text-align:center">Lösungen & Prüfung</h2>
   <table class="res">${sol.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')}</table><div class="rule">✦</div>
   <p class="note">Prüfcode kontrollieren: Werte vom Screenshot eintragen (Gesamtzeit inkl. Notizen).</p>
